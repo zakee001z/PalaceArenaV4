@@ -1,0 +1,1555 @@
+{
+  "schema": "royal-combat-v4-flow2",
+  "source": "simulation",
+  "completed": 1960,
+  "rows": 32253,
+  "splits": {
+    "train": 1176,
+    "validation": 392,
+    "test": 392
+  },
+  "draws": 6,
+  "generation_seconds": 7.1,
+  "coverage": [
+    {
+      "left": "RAIKO",
+      "right": "RAIKO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RAIKO",
+      "right": "BRONT",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RAIKO",
+      "right": "VESPER",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RAIKO",
+      "right": "RM",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RAIKO",
+      "right": "JIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RAIKO",
+      "right": "SUGA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RAIKO",
+      "right": "J-HOPE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RAIKO",
+      "right": "JIMIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RAIKO",
+      "right": "V",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RAIKO",
+      "right": "JUNG KOOK",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RAIKO",
+      "right": "JISOO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RAIKO",
+      "right": "JENNIE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RAIKO",
+      "right": "ROS\u00c9",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RAIKO",
+      "right": "LISA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "BRONT",
+      "right": "RAIKO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "BRONT",
+      "right": "BRONT",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "BRONT",
+      "right": "VESPER",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "BRONT",
+      "right": "RM",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "BRONT",
+      "right": "JIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "BRONT",
+      "right": "SUGA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "BRONT",
+      "right": "J-HOPE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "BRONT",
+      "right": "JIMIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "BRONT",
+      "right": "V",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "BRONT",
+      "right": "JUNG KOOK",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "BRONT",
+      "right": "JISOO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "BRONT",
+      "right": "JENNIE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "BRONT",
+      "right": "ROS\u00c9",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "BRONT",
+      "right": "LISA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "VESPER",
+      "right": "RAIKO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "VESPER",
+      "right": "BRONT",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "VESPER",
+      "right": "VESPER",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "VESPER",
+      "right": "RM",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "VESPER",
+      "right": "JIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "VESPER",
+      "right": "SUGA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "VESPER",
+      "right": "J-HOPE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "VESPER",
+      "right": "JIMIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "VESPER",
+      "right": "V",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "VESPER",
+      "right": "JUNG KOOK",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "VESPER",
+      "right": "JISOO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "VESPER",
+      "right": "JENNIE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "VESPER",
+      "right": "ROS\u00c9",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "VESPER",
+      "right": "LISA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RM",
+      "right": "RAIKO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RM",
+      "right": "BRONT",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RM",
+      "right": "VESPER",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RM",
+      "right": "RM",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RM",
+      "right": "JIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RM",
+      "right": "SUGA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RM",
+      "right": "J-HOPE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RM",
+      "right": "JIMIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RM",
+      "right": "V",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RM",
+      "right": "JUNG KOOK",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RM",
+      "right": "JISOO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RM",
+      "right": "JENNIE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RM",
+      "right": "ROS\u00c9",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "RM",
+      "right": "LISA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIN",
+      "right": "RAIKO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIN",
+      "right": "BRONT",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIN",
+      "right": "VESPER",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIN",
+      "right": "RM",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIN",
+      "right": "JIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIN",
+      "right": "SUGA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIN",
+      "right": "J-HOPE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIN",
+      "right": "JIMIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIN",
+      "right": "V",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIN",
+      "right": "JUNG KOOK",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIN",
+      "right": "JISOO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIN",
+      "right": "JENNIE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIN",
+      "right": "ROS\u00c9",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIN",
+      "right": "LISA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "SUGA",
+      "right": "RAIKO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "SUGA",
+      "right": "BRONT",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "SUGA",
+      "right": "VESPER",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "SUGA",
+      "right": "RM",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "SUGA",
+      "right": "JIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "SUGA",
+      "right": "SUGA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "SUGA",
+      "right": "J-HOPE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "SUGA",
+      "right": "JIMIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "SUGA",
+      "right": "V",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "SUGA",
+      "right": "JUNG KOOK",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "SUGA",
+      "right": "JISOO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "SUGA",
+      "right": "JENNIE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "SUGA",
+      "right": "ROS\u00c9",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "SUGA",
+      "right": "LISA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "J-HOPE",
+      "right": "RAIKO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "J-HOPE",
+      "right": "BRONT",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "J-HOPE",
+      "right": "VESPER",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "J-HOPE",
+      "right": "RM",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "J-HOPE",
+      "right": "JIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "J-HOPE",
+      "right": "SUGA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "J-HOPE",
+      "right": "J-HOPE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "J-HOPE",
+      "right": "JIMIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "J-HOPE",
+      "right": "V",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "J-HOPE",
+      "right": "JUNG KOOK",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "J-HOPE",
+      "right": "JISOO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "J-HOPE",
+      "right": "JENNIE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "J-HOPE",
+      "right": "ROS\u00c9",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "J-HOPE",
+      "right": "LISA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIMIN",
+      "right": "RAIKO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIMIN",
+      "right": "BRONT",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIMIN",
+      "right": "VESPER",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIMIN",
+      "right": "RM",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIMIN",
+      "right": "JIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIMIN",
+      "right": "SUGA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIMIN",
+      "right": "J-HOPE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIMIN",
+      "right": "JIMIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIMIN",
+      "right": "V",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIMIN",
+      "right": "JUNG KOOK",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIMIN",
+      "right": "JISOO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIMIN",
+      "right": "JENNIE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIMIN",
+      "right": "ROS\u00c9",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JIMIN",
+      "right": "LISA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "V",
+      "right": "RAIKO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "V",
+      "right": "BRONT",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "V",
+      "right": "VESPER",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "V",
+      "right": "RM",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "V",
+      "right": "JIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "V",
+      "right": "SUGA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "V",
+      "right": "J-HOPE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "V",
+      "right": "JIMIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "V",
+      "right": "V",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "V",
+      "right": "JUNG KOOK",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "V",
+      "right": "JISOO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "V",
+      "right": "JENNIE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "V",
+      "right": "ROS\u00c9",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "V",
+      "right": "LISA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JUNG KOOK",
+      "right": "RAIKO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JUNG KOOK",
+      "right": "BRONT",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JUNG KOOK",
+      "right": "VESPER",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JUNG KOOK",
+      "right": "RM",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JUNG KOOK",
+      "right": "JIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JUNG KOOK",
+      "right": "SUGA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JUNG KOOK",
+      "right": "J-HOPE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JUNG KOOK",
+      "right": "JIMIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JUNG KOOK",
+      "right": "V",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JUNG KOOK",
+      "right": "JUNG KOOK",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JUNG KOOK",
+      "right": "JISOO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JUNG KOOK",
+      "right": "JENNIE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JUNG KOOK",
+      "right": "ROS\u00c9",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JUNG KOOK",
+      "right": "LISA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JISOO",
+      "right": "RAIKO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JISOO",
+      "right": "BRONT",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JISOO",
+      "right": "VESPER",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JISOO",
+      "right": "RM",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JISOO",
+      "right": "JIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JISOO",
+      "right": "SUGA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JISOO",
+      "right": "J-HOPE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JISOO",
+      "right": "JIMIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JISOO",
+      "right": "V",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JISOO",
+      "right": "JUNG KOOK",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JISOO",
+      "right": "JISOO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JISOO",
+      "right": "JENNIE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JISOO",
+      "right": "ROS\u00c9",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JISOO",
+      "right": "LISA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JENNIE",
+      "right": "RAIKO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JENNIE",
+      "right": "BRONT",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JENNIE",
+      "right": "VESPER",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JENNIE",
+      "right": "RM",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JENNIE",
+      "right": "JIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JENNIE",
+      "right": "SUGA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JENNIE",
+      "right": "J-HOPE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JENNIE",
+      "right": "JIMIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JENNIE",
+      "right": "V",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JENNIE",
+      "right": "JUNG KOOK",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JENNIE",
+      "right": "JISOO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JENNIE",
+      "right": "JENNIE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JENNIE",
+      "right": "ROS\u00c9",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "JENNIE",
+      "right": "LISA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "ROS\u00c9",
+      "right": "RAIKO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "ROS\u00c9",
+      "right": "BRONT",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "ROS\u00c9",
+      "right": "VESPER",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "ROS\u00c9",
+      "right": "RM",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "ROS\u00c9",
+      "right": "JIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "ROS\u00c9",
+      "right": "SUGA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "ROS\u00c9",
+      "right": "J-HOPE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "ROS\u00c9",
+      "right": "JIMIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "ROS\u00c9",
+      "right": "V",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "ROS\u00c9",
+      "right": "JUNG KOOK",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "ROS\u00c9",
+      "right": "JISOO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "ROS\u00c9",
+      "right": "JENNIE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "ROS\u00c9",
+      "right": "ROS\u00c9",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "ROS\u00c9",
+      "right": "LISA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "LISA",
+      "right": "RAIKO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "LISA",
+      "right": "BRONT",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "LISA",
+      "right": "VESPER",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "LISA",
+      "right": "RM",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "LISA",
+      "right": "JIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "LISA",
+      "right": "SUGA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "LISA",
+      "right": "J-HOPE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "LISA",
+      "right": "JIMIN",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "LISA",
+      "right": "V",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "LISA",
+      "right": "JUNG KOOK",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "LISA",
+      "right": "JISOO",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "LISA",
+      "right": "JENNIE",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "LISA",
+      "right": "ROS\u00c9",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    {
+      "left": "LISA",
+      "right": "LISA",
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    }
+  ],
+  "labelled_matches": {
+    "train": 1176,
+    "validation": 392,
+    "test": 392
+  },
+  "target": "Successful exchange over the following 0.8 seconds, including safe defense / approach. Draw matches also supply exchange labels.",
+  "balance": [
+    {
+      "fighter": "RAIKO",
+      "appearances": 280,
+      "wins": 132,
+      "draws": 1,
+      "losses": 147,
+      "score": 0.4732142857142857
+    },
+    {
+      "fighter": "BRONT",
+      "appearances": 280,
+      "wins": 146,
+      "draws": 0,
+      "losses": 134,
+      "score": 0.5214285714285715
+    },
+    {
+      "fighter": "VESPER",
+      "appearances": 280,
+      "wins": 137,
+      "draws": 1,
+      "losses": 142,
+      "score": 0.49107142857142855
+    },
+    {
+      "fighter": "RM",
+      "appearances": 280,
+      "wins": 144,
+      "draws": 1,
+      "losses": 135,
+      "score": 0.5160714285714286
+    },
+    {
+      "fighter": "JIN",
+      "appearances": 280,
+      "wins": 103,
+      "draws": 1,
+      "losses": 176,
+      "score": 0.36964285714285716
+    },
+    {
+      "fighter": "SUGA",
+      "appearances": 280,
+      "wins": 139,
+      "draws": 2,
+      "losses": 139,
+      "score": 0.5
+    },
+    {
+      "fighter": "J-HOPE",
+      "appearances": 280,
+      "wins": 149,
+      "draws": 1,
+      "losses": 130,
+      "score": 0.5339285714285714
+    },
+    {
+      "fighter": "JIMIN",
+      "appearances": 280,
+      "wins": 151,
+      "draws": 3,
+      "losses": 126,
+      "score": 0.5446428571428571
+    },
+    {
+      "fighter": "V",
+      "appearances": 280,
+      "wins": 120,
+      "draws": 0,
+      "losses": 160,
+      "score": 0.42857142857142855
+    },
+    {
+      "fighter": "JUNG KOOK",
+      "appearances": 280,
+      "wins": 146,
+      "draws": 1,
+      "losses": 133,
+      "score": 0.5232142857142857
+    },
+    {
+      "fighter": "JISOO",
+      "appearances": 280,
+      "wins": 114,
+      "draws": 1,
+      "losses": 165,
+      "score": 0.4089285714285714
+    },
+    {
+      "fighter": "JENNIE",
+      "appearances": 280,
+      "wins": 136,
+      "draws": 0,
+      "losses": 144,
+      "score": 0.4857142857142857
+    },
+    {
+      "fighter": "ROS\u00c9",
+      "appearances": 280,
+      "wins": 165,
+      "draws": 0,
+      "losses": 115,
+      "score": 0.5892857142857143
+    },
+    {
+      "fighter": "LISA",
+      "appearances": 280,
+      "wins": 172,
+      "draws": 0,
+      "losses": 108,
+      "score": 0.6142857142857143
+    }
+  ],
+  "action_counts": {
+    "train": {
+      "0": 1200,
+      "1": 2744,
+      "2": 3109,
+      "3": 341,
+      "4": 880,
+      "5": 1336,
+      "6": 770,
+      "7": 310,
+      "8": 1638,
+      "9": 4310,
+      "10": 800,
+      "11": 995,
+      "12": 852
+    },
+    "validation": {
+      "0": 432,
+      "1": 893,
+      "2": 1047,
+      "3": 137,
+      "4": 321,
+      "5": 502,
+      "6": 250,
+      "7": 117,
+      "8": 479,
+      "9": 1444,
+      "10": 227,
+      "11": 304,
+      "12": 301
+    },
+    "test": {
+      "0": 430,
+      "1": 924,
+      "2": 1031,
+      "3": 128,
+      "4": 310,
+      "5": 468,
+      "6": 265,
+      "7": 97,
+      "8": 475,
+      "9": 1462,
+      "10": 253,
+      "11": 349,
+      "12": 322
+    }
+  },
+  "seed_note": "Flow2 seed bank starts at 2399983. Combat code was frozen before these new evaluation matches were generated."
+}

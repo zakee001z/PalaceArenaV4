@@ -1,0 +1,7 @@
+vendor/
+__pycache__/
+*.pyc
+player_data/
+player_models/
+.venv/
+.env
