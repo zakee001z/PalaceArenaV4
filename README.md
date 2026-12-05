@@ -1,6 +1,6 @@
 ## Project authorship
 
-This is a two-person student project by Zechariah Gardner and a groupmate (individual credit to be added). The team supplied the game concept, gameplay mechanics, weapon/art direction and animation ideas. ChatGPT generated the implementation; artwork was generated with AI tools as described in assets/ASSETS.md. This portfolio does not claim independently hand-coded implementation or manually drawn artwork.
+This is a two-person student project by [Zechariah Gardner](https://github.com/zakee001z) and [@faiza1997](https://github.com/faiza1997). The team supplied the game concept, gameplay mechanics, weapon/art direction and animation ideas. ChatGPT generated the implementation; artwork was generated with AI tools as described in assets/ASSETS.md. This portfolio does not claim independently hand-coded implementation or manually drawn artwork.
 
 The AI is supervised action scoring with decision trees and a random forest, combined with programmed combat and movement rules. Evaluation is simulator-based and does not establish human-level play.
 
