@@ -29,7 +29,7 @@ Movement/reach filtering and keyboard combo recognition are programmed. The fitt
 
 ## Dataset and evaluation
 
-The shipped dataset contains **1960 complete simulated matches** and **32,253 labelled decision rows**. All 196 ordered pairings, including mirror matches, have ten games: six training, two validation and two test. That is 1,176 / 392 / 392 matches (60 / 20 / 20). An 80 / 20 split would omit a separate validation group.
+The shipped dataset contains **1960 complete simulated matches** and **35,940 labelled decision rows**. All 196 ordered pairings, including mirror matches, have ten games: six training, two validation and two test. That is 1,176 / 392 / 392 matches (60 / 20 / 20). An 80 / 20 split would omit a separate validation group.
 
 Train / validation / test assignments are stably shuffled within every pairing, independently of the policy kind. All five controller pair types appear in each split. Both actors' related decisions stay with their original match. A test checks that no battle ID appears in two splits. The simulation mixes Explorer, Rules and Random policies; CSV rows and match logs explicitly identify their synthetic source. Your own records are kept separately.
 
@@ -52,4 +52,4 @@ Start with `extract_features()` and `build_model()` in **ml_models.py**. Then re
 
 ## Current combat rules and prediction definitions
 
-The flow2 version adds confirmed cancel links, real multi-hit finishers and capped launcher follow-ups. Models were retrained and re-evaluated with a fresh seed bank. Read ML_PRESENTATION_GUIDE.md for the current benchmark and ML_PREDICTION_GUIDE.md for exact labels and confusion-matrix definitions. Earlier personal logs are preserved and excluded from current-rule fitting/evaluation.
+The Oathbound3 version adds confirmed cancel links, real multi-hit finishers and capped launcher follow-ups. Models were retrained and re-evaluated with a fresh seed bank. Read ML_PRESENTATION_GUIDE.md for the current benchmark and ML_PREDICTION_GUIDE.md for exact labels and confusion-matrix definitions. Earlier personal logs are preserved and excluded from current-rule fitting/evaluation.

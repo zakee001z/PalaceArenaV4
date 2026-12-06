@@ -1,5 +1,5 @@
 """Small, explicit fighting-game rules shared by humans and AI controllers."""
-COMBAT_VERSION='flow2'
+COMBAT_VERSION='oathbound3'
 MAX_CANCELS=3
 MAX_JUGGLE_HITS=4
 LINKS={0:{1,3,5,6,7,8},4:{1,3,5,6,7,8},1:{3,6,7,8},5:{6,8},6:{3,7,8},7:{0,1,6,8},8:{3,6}}

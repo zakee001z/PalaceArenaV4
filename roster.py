@@ -1,7 +1,7 @@
 """One unified roster. Move names and balancing numbers live in combat_config.py."""
 from combat_config import ROLES,WEAPONS,SPEEDS,HEALTH,POWERS,ARMOR,MOVE_IDS,MOVE_TITLES
-NAMES=['RAIKO', 'BRONT', 'VESPER', 'RM', 'JIN', 'SUGA', 'J-HOPE', 'JIMIN', 'V', 'JUNG KOOK', 'JISOO', 'JENNIE', 'ROSÉ', 'LISA']
-KEYS=['raiko', 'bront', 'vesper', 'rm', 'jin', 'suga', 'jhope', 'jimin', 'v', 'jungkook', 'jisoo', 'jennie', 'rose', 'lisa']
+NAMES=['AUREN', 'TAREK', 'NYRA', 'SEIRAN', 'JORIN', 'NOCT', 'RIVEN', 'KAEL', 'ZEPHYR', 'DAIGO', 'MIRA', 'AKARI', 'ELARA', 'SEREN']
+KEYS=['auren', 'tarek', 'nyra', 'seiran', 'jorin', 'noct', 'riven', 'kael', 'zephyr', 'daigo', 'mira', 'akari', 'elara', 'seren']
 ARCHETYPES=[0, 1, 2, 1, 0, 0, 2, 2, 0, 1, 0, 0, 2, 2]
 CHAINS=[('J', 'J', 'K'),
  ('K', 'K', 'J'),

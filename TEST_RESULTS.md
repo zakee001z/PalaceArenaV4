@@ -1,15 +1,17 @@
-# Flow2 combo / floor release checks
+# Oathbound release verification
 
-Checked 5 December 2026.
+Checked 5 December 2026. All 41 automated tests passed across test_project, test_presentation, test_combo_flow and test_oathbound.
 
-- 34 automated tests passed across test_project, test_presentation and test_combo_flow.
-- Every victory and defeat frame was rendered for all 14 fighters in both directions, including breathing tails. No visible fighter pixels appeared below the floor; the intentional dark floor shadow is excluded.
-- A real light > heavy > launcher > rush sequence produced four connected hits. Cancels require an unblocked hit, use capped chain depth and shorter follow-up startup, and do not reset to an idle pose.
-- Signature attacks produced three real contacts with a shared damage budget. Blocked/whiffed moves did not gain hit-confirm cancels. Recovered defenders reset the combo count. Airborne follow-ups were capped.
-- Hit-stop froze the combat clock while buffered input resumed correctly afterward. The actual-input combo_preview.gif was captured from the playable renderer.
-- Sequential and held common specials, mirrored inputs, energy feedback, heavy-fighter input buffering, audio controls and weapon movement remained covered.
-- The unchanged success/failure label rules were checked for winning damage trades, safe defense, safe approach and tied-damage failures. Future outcomes remain excluded from the input columns.
-- Models were regenerated for the changed combat rules using 1,960 new seeded matches, with whole-match train/validation/test separation and the same 392-match trial per policy. Old personal battle lines remain intact and are not mixed with the current rules.
-- The Lab includes measured confusion matrices and TP/TN/FP/FN categories for held-out examples.
+- Complete silhouette extraction retains Tarek's feet that crossed the previous cell boundary.
+- All fourteen fighters: backwards walking/guarding, victory and full-body defeat remain on the floor in both directions.
+- Every active melee pose's visible forward endpoint matches the collision range within two pixels.
+- Damage cannot occur during startup; misses cannot be cancelled into guard or another normal attack.
+- A blocked heavy permits a real retaliation; recovery punishment is detected and its damage matches the health loss.
+- Early mash inputs expire; true on-hit links, three-contact signatures and limited air follow-ups still work.
+- Intro has exactly one PLAY button; its callback opens the rendered combined fighter/map selection screen.
+- Audio controls, energy gates, one-hot features, group-separated data splits and fast model probabilities remain covered.
+- Actual buffered-input combo, Tarek backward walking and full-body ending demos are included. Screenshots come from the playable renderer with temporary data directories.
 
-These checks establish functionality and initial simulator evaluation, not perfect balance or human-level play.
+The models were retrained from 1,960 fresh simulated matches for Oathbound3, including 1,176 training, 392 validation and 392 test games. Every model and the zero-training policy received the same separate 392-match fighting trial. These checks demonstrate functional behaviour and simulator evidence, not perfect balance or human-level skill.
+
+Public staging verification: 6 December 2026. Re-ran all four test modules on the curated public files using the pinned dependencies: 41 tests passed. Personal gameplay data was excluded from this checkout.

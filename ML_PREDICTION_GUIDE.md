@@ -29,8 +29,8 @@ A model predicting success when an attack deals 15 damage and receives 2 produce
 
 | | Actual success | Actual failure |
 |---|---:|---:|
-| Predicted success | TP = 3400 | FP = 1059 |
-| Predicted failure | FN = 421 | TN = 1634 |
+| Predicted success | TP = 4032 | FP = 1211 |
+| Predicted failure | FN = 329 | TN = 1736 |
 
 Accuracy = (TP + TN) / all examples. Precision = TP / (TP + FP): how often predicted successes were successful. Recall = TP / (TP + FN): how many observed successes were detected.
 

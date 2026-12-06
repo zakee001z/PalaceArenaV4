@@ -1,1384 +1,1384 @@
 {
-  "schema": "royal-combat-v4-flow2",
+  "schema": "royal-combat-v4-oathbound3",
   "source": "simulation",
   "completed": 1960,
-  "rows": 32253,
+  "rows": 35940,
   "splits": {
     "train": 1176,
     "validation": 392,
     "test": 392
   },
-  "draws": 6,
-  "generation_seconds": 7.1,
+  "draws": 7,
+  "generation_seconds": 19.4,
   "coverage": [
     {
-      "left": "RAIKO",
-      "right": "RAIKO",
+      "left": "AUREN",
+      "right": "AUREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RAIKO",
-      "right": "BRONT",
+      "left": "AUREN",
+      "right": "TAREK",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RAIKO",
-      "right": "VESPER",
+      "left": "AUREN",
+      "right": "NYRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RAIKO",
-      "right": "RM",
+      "left": "AUREN",
+      "right": "SEIRAN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RAIKO",
-      "right": "JIN",
+      "left": "AUREN",
+      "right": "JORIN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RAIKO",
-      "right": "SUGA",
+      "left": "AUREN",
+      "right": "NOCT",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RAIKO",
-      "right": "J-HOPE",
+      "left": "AUREN",
+      "right": "RIVEN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RAIKO",
-      "right": "JIMIN",
+      "left": "AUREN",
+      "right": "KAEL",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RAIKO",
-      "right": "V",
+      "left": "AUREN",
+      "right": "ZEPHYR",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RAIKO",
-      "right": "JUNG KOOK",
+      "left": "AUREN",
+      "right": "DAIGO",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RAIKO",
-      "right": "JISOO",
+      "left": "AUREN",
+      "right": "MIRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RAIKO",
-      "right": "JENNIE",
+      "left": "AUREN",
+      "right": "AKARI",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RAIKO",
-      "right": "ROS\u00c9",
+      "left": "AUREN",
+      "right": "ELARA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RAIKO",
-      "right": "LISA",
+      "left": "AUREN",
+      "right": "SEREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "BRONT",
-      "right": "RAIKO",
+      "left": "TAREK",
+      "right": "AUREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "BRONT",
-      "right": "BRONT",
+      "left": "TAREK",
+      "right": "TAREK",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "BRONT",
-      "right": "VESPER",
+      "left": "TAREK",
+      "right": "NYRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "BRONT",
-      "right": "RM",
+      "left": "TAREK",
+      "right": "SEIRAN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "BRONT",
-      "right": "JIN",
+      "left": "TAREK",
+      "right": "JORIN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "BRONT",
-      "right": "SUGA",
+      "left": "TAREK",
+      "right": "NOCT",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "BRONT",
-      "right": "J-HOPE",
+      "left": "TAREK",
+      "right": "RIVEN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "BRONT",
-      "right": "JIMIN",
+      "left": "TAREK",
+      "right": "KAEL",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "BRONT",
-      "right": "V",
+      "left": "TAREK",
+      "right": "ZEPHYR",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "BRONT",
-      "right": "JUNG KOOK",
+      "left": "TAREK",
+      "right": "DAIGO",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "BRONT",
-      "right": "JISOO",
+      "left": "TAREK",
+      "right": "MIRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "BRONT",
-      "right": "JENNIE",
+      "left": "TAREK",
+      "right": "AKARI",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "BRONT",
-      "right": "ROS\u00c9",
+      "left": "TAREK",
+      "right": "ELARA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "BRONT",
-      "right": "LISA",
+      "left": "TAREK",
+      "right": "SEREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "VESPER",
-      "right": "RAIKO",
+      "left": "NYRA",
+      "right": "AUREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "VESPER",
-      "right": "BRONT",
+      "left": "NYRA",
+      "right": "TAREK",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "VESPER",
-      "right": "VESPER",
+      "left": "NYRA",
+      "right": "NYRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "VESPER",
-      "right": "RM",
+      "left": "NYRA",
+      "right": "SEIRAN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "VESPER",
-      "right": "JIN",
+      "left": "NYRA",
+      "right": "JORIN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "VESPER",
-      "right": "SUGA",
+      "left": "NYRA",
+      "right": "NOCT",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "VESPER",
-      "right": "J-HOPE",
+      "left": "NYRA",
+      "right": "RIVEN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "VESPER",
-      "right": "JIMIN",
+      "left": "NYRA",
+      "right": "KAEL",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "VESPER",
-      "right": "V",
+      "left": "NYRA",
+      "right": "ZEPHYR",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "VESPER",
-      "right": "JUNG KOOK",
+      "left": "NYRA",
+      "right": "DAIGO",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "VESPER",
-      "right": "JISOO",
+      "left": "NYRA",
+      "right": "MIRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "VESPER",
-      "right": "JENNIE",
+      "left": "NYRA",
+      "right": "AKARI",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "VESPER",
-      "right": "ROS\u00c9",
+      "left": "NYRA",
+      "right": "ELARA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "VESPER",
-      "right": "LISA",
+      "left": "NYRA",
+      "right": "SEREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RM",
-      "right": "RAIKO",
+      "left": "SEIRAN",
+      "right": "AUREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RM",
-      "right": "BRONT",
+      "left": "SEIRAN",
+      "right": "TAREK",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RM",
-      "right": "VESPER",
+      "left": "SEIRAN",
+      "right": "NYRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RM",
-      "right": "RM",
+      "left": "SEIRAN",
+      "right": "SEIRAN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RM",
-      "right": "JIN",
+      "left": "SEIRAN",
+      "right": "JORIN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RM",
-      "right": "SUGA",
+      "left": "SEIRAN",
+      "right": "NOCT",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RM",
-      "right": "J-HOPE",
+      "left": "SEIRAN",
+      "right": "RIVEN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RM",
-      "right": "JIMIN",
+      "left": "SEIRAN",
+      "right": "KAEL",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RM",
-      "right": "V",
+      "left": "SEIRAN",
+      "right": "ZEPHYR",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RM",
-      "right": "JUNG KOOK",
+      "left": "SEIRAN",
+      "right": "DAIGO",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RM",
-      "right": "JISOO",
+      "left": "SEIRAN",
+      "right": "MIRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RM",
-      "right": "JENNIE",
+      "left": "SEIRAN",
+      "right": "AKARI",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RM",
-      "right": "ROS\u00c9",
+      "left": "SEIRAN",
+      "right": "ELARA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "RM",
-      "right": "LISA",
+      "left": "SEIRAN",
+      "right": "SEREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIN",
-      "right": "RAIKO",
+      "left": "JORIN",
+      "right": "AUREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIN",
-      "right": "BRONT",
+      "left": "JORIN",
+      "right": "TAREK",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIN",
-      "right": "VESPER",
+      "left": "JORIN",
+      "right": "NYRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIN",
-      "right": "RM",
+      "left": "JORIN",
+      "right": "SEIRAN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIN",
-      "right": "JIN",
+      "left": "JORIN",
+      "right": "JORIN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIN",
-      "right": "SUGA",
+      "left": "JORIN",
+      "right": "NOCT",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIN",
-      "right": "J-HOPE",
+      "left": "JORIN",
+      "right": "RIVEN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIN",
-      "right": "JIMIN",
+      "left": "JORIN",
+      "right": "KAEL",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIN",
-      "right": "V",
+      "left": "JORIN",
+      "right": "ZEPHYR",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIN",
-      "right": "JUNG KOOK",
+      "left": "JORIN",
+      "right": "DAIGO",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIN",
-      "right": "JISOO",
+      "left": "JORIN",
+      "right": "MIRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIN",
-      "right": "JENNIE",
+      "left": "JORIN",
+      "right": "AKARI",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIN",
-      "right": "ROS\u00c9",
+      "left": "JORIN",
+      "right": "ELARA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIN",
-      "right": "LISA",
+      "left": "JORIN",
+      "right": "SEREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "SUGA",
-      "right": "RAIKO",
+      "left": "NOCT",
+      "right": "AUREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "SUGA",
-      "right": "BRONT",
+      "left": "NOCT",
+      "right": "TAREK",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "SUGA",
-      "right": "VESPER",
+      "left": "NOCT",
+      "right": "NYRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "SUGA",
-      "right": "RM",
+      "left": "NOCT",
+      "right": "SEIRAN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "SUGA",
-      "right": "JIN",
+      "left": "NOCT",
+      "right": "JORIN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "SUGA",
-      "right": "SUGA",
+      "left": "NOCT",
+      "right": "NOCT",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "SUGA",
-      "right": "J-HOPE",
+      "left": "NOCT",
+      "right": "RIVEN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "SUGA",
-      "right": "JIMIN",
+      "left": "NOCT",
+      "right": "KAEL",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "SUGA",
-      "right": "V",
+      "left": "NOCT",
+      "right": "ZEPHYR",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "SUGA",
-      "right": "JUNG KOOK",
+      "left": "NOCT",
+      "right": "DAIGO",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "SUGA",
-      "right": "JISOO",
+      "left": "NOCT",
+      "right": "MIRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "SUGA",
-      "right": "JENNIE",
+      "left": "NOCT",
+      "right": "AKARI",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "SUGA",
-      "right": "ROS\u00c9",
+      "left": "NOCT",
+      "right": "ELARA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "SUGA",
-      "right": "LISA",
+      "left": "NOCT",
+      "right": "SEREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "J-HOPE",
-      "right": "RAIKO",
+      "left": "RIVEN",
+      "right": "AUREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "J-HOPE",
-      "right": "BRONT",
+      "left": "RIVEN",
+      "right": "TAREK",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "J-HOPE",
-      "right": "VESPER",
+      "left": "RIVEN",
+      "right": "NYRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "J-HOPE",
-      "right": "RM",
+      "left": "RIVEN",
+      "right": "SEIRAN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "J-HOPE",
-      "right": "JIN",
+      "left": "RIVEN",
+      "right": "JORIN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "J-HOPE",
-      "right": "SUGA",
+      "left": "RIVEN",
+      "right": "NOCT",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "J-HOPE",
-      "right": "J-HOPE",
+      "left": "RIVEN",
+      "right": "RIVEN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "J-HOPE",
-      "right": "JIMIN",
+      "left": "RIVEN",
+      "right": "KAEL",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "J-HOPE",
-      "right": "V",
+      "left": "RIVEN",
+      "right": "ZEPHYR",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "J-HOPE",
-      "right": "JUNG KOOK",
+      "left": "RIVEN",
+      "right": "DAIGO",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "J-HOPE",
-      "right": "JISOO",
+      "left": "RIVEN",
+      "right": "MIRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "J-HOPE",
-      "right": "JENNIE",
+      "left": "RIVEN",
+      "right": "AKARI",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "J-HOPE",
-      "right": "ROS\u00c9",
+      "left": "RIVEN",
+      "right": "ELARA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "J-HOPE",
-      "right": "LISA",
+      "left": "RIVEN",
+      "right": "SEREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIMIN",
-      "right": "RAIKO",
+      "left": "KAEL",
+      "right": "AUREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIMIN",
-      "right": "BRONT",
+      "left": "KAEL",
+      "right": "TAREK",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIMIN",
-      "right": "VESPER",
+      "left": "KAEL",
+      "right": "NYRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIMIN",
-      "right": "RM",
+      "left": "KAEL",
+      "right": "SEIRAN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIMIN",
-      "right": "JIN",
+      "left": "KAEL",
+      "right": "JORIN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIMIN",
-      "right": "SUGA",
+      "left": "KAEL",
+      "right": "NOCT",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIMIN",
-      "right": "J-HOPE",
+      "left": "KAEL",
+      "right": "RIVEN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIMIN",
-      "right": "JIMIN",
+      "left": "KAEL",
+      "right": "KAEL",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIMIN",
-      "right": "V",
+      "left": "KAEL",
+      "right": "ZEPHYR",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIMIN",
-      "right": "JUNG KOOK",
+      "left": "KAEL",
+      "right": "DAIGO",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIMIN",
-      "right": "JISOO",
+      "left": "KAEL",
+      "right": "MIRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIMIN",
-      "right": "JENNIE",
+      "left": "KAEL",
+      "right": "AKARI",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIMIN",
-      "right": "ROS\u00c9",
+      "left": "KAEL",
+      "right": "ELARA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JIMIN",
-      "right": "LISA",
+      "left": "KAEL",
+      "right": "SEREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "V",
-      "right": "RAIKO",
+      "left": "ZEPHYR",
+      "right": "AUREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "V",
-      "right": "BRONT",
+      "left": "ZEPHYR",
+      "right": "TAREK",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "V",
-      "right": "VESPER",
+      "left": "ZEPHYR",
+      "right": "NYRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "V",
-      "right": "RM",
+      "left": "ZEPHYR",
+      "right": "SEIRAN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "V",
-      "right": "JIN",
+      "left": "ZEPHYR",
+      "right": "JORIN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "V",
-      "right": "SUGA",
+      "left": "ZEPHYR",
+      "right": "NOCT",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "V",
-      "right": "J-HOPE",
+      "left": "ZEPHYR",
+      "right": "RIVEN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "V",
-      "right": "JIMIN",
+      "left": "ZEPHYR",
+      "right": "KAEL",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "V",
-      "right": "V",
+      "left": "ZEPHYR",
+      "right": "ZEPHYR",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "V",
-      "right": "JUNG KOOK",
+      "left": "ZEPHYR",
+      "right": "DAIGO",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "V",
-      "right": "JISOO",
+      "left": "ZEPHYR",
+      "right": "MIRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "V",
-      "right": "JENNIE",
+      "left": "ZEPHYR",
+      "right": "AKARI",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "V",
-      "right": "ROS\u00c9",
+      "left": "ZEPHYR",
+      "right": "ELARA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "V",
-      "right": "LISA",
+      "left": "ZEPHYR",
+      "right": "SEREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JUNG KOOK",
-      "right": "RAIKO",
+      "left": "DAIGO",
+      "right": "AUREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JUNG KOOK",
-      "right": "BRONT",
+      "left": "DAIGO",
+      "right": "TAREK",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JUNG KOOK",
-      "right": "VESPER",
+      "left": "DAIGO",
+      "right": "NYRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JUNG KOOK",
-      "right": "RM",
+      "left": "DAIGO",
+      "right": "SEIRAN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JUNG KOOK",
-      "right": "JIN",
+      "left": "DAIGO",
+      "right": "JORIN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JUNG KOOK",
-      "right": "SUGA",
+      "left": "DAIGO",
+      "right": "NOCT",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JUNG KOOK",
-      "right": "J-HOPE",
+      "left": "DAIGO",
+      "right": "RIVEN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JUNG KOOK",
-      "right": "JIMIN",
+      "left": "DAIGO",
+      "right": "KAEL",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JUNG KOOK",
-      "right": "V",
+      "left": "DAIGO",
+      "right": "ZEPHYR",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JUNG KOOK",
-      "right": "JUNG KOOK",
+      "left": "DAIGO",
+      "right": "DAIGO",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JUNG KOOK",
-      "right": "JISOO",
+      "left": "DAIGO",
+      "right": "MIRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JUNG KOOK",
-      "right": "JENNIE",
+      "left": "DAIGO",
+      "right": "AKARI",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JUNG KOOK",
-      "right": "ROS\u00c9",
+      "left": "DAIGO",
+      "right": "ELARA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JUNG KOOK",
-      "right": "LISA",
+      "left": "DAIGO",
+      "right": "SEREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JISOO",
-      "right": "RAIKO",
+      "left": "MIRA",
+      "right": "AUREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JISOO",
-      "right": "BRONT",
+      "left": "MIRA",
+      "right": "TAREK",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JISOO",
-      "right": "VESPER",
+      "left": "MIRA",
+      "right": "NYRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JISOO",
-      "right": "RM",
+      "left": "MIRA",
+      "right": "SEIRAN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JISOO",
-      "right": "JIN",
+      "left": "MIRA",
+      "right": "JORIN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JISOO",
-      "right": "SUGA",
+      "left": "MIRA",
+      "right": "NOCT",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JISOO",
-      "right": "J-HOPE",
+      "left": "MIRA",
+      "right": "RIVEN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JISOO",
-      "right": "JIMIN",
+      "left": "MIRA",
+      "right": "KAEL",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JISOO",
-      "right": "V",
+      "left": "MIRA",
+      "right": "ZEPHYR",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JISOO",
-      "right": "JUNG KOOK",
+      "left": "MIRA",
+      "right": "DAIGO",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JISOO",
-      "right": "JISOO",
+      "left": "MIRA",
+      "right": "MIRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JISOO",
-      "right": "JENNIE",
+      "left": "MIRA",
+      "right": "AKARI",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JISOO",
-      "right": "ROS\u00c9",
+      "left": "MIRA",
+      "right": "ELARA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JISOO",
-      "right": "LISA",
+      "left": "MIRA",
+      "right": "SEREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JENNIE",
-      "right": "RAIKO",
+      "left": "AKARI",
+      "right": "AUREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JENNIE",
-      "right": "BRONT",
+      "left": "AKARI",
+      "right": "TAREK",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JENNIE",
-      "right": "VESPER",
+      "left": "AKARI",
+      "right": "NYRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JENNIE",
-      "right": "RM",
+      "left": "AKARI",
+      "right": "SEIRAN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JENNIE",
-      "right": "JIN",
+      "left": "AKARI",
+      "right": "JORIN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JENNIE",
-      "right": "SUGA",
+      "left": "AKARI",
+      "right": "NOCT",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JENNIE",
-      "right": "J-HOPE",
+      "left": "AKARI",
+      "right": "RIVEN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JENNIE",
-      "right": "JIMIN",
+      "left": "AKARI",
+      "right": "KAEL",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JENNIE",
-      "right": "V",
+      "left": "AKARI",
+      "right": "ZEPHYR",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JENNIE",
-      "right": "JUNG KOOK",
+      "left": "AKARI",
+      "right": "DAIGO",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JENNIE",
-      "right": "JISOO",
+      "left": "AKARI",
+      "right": "MIRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JENNIE",
-      "right": "JENNIE",
+      "left": "AKARI",
+      "right": "AKARI",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JENNIE",
-      "right": "ROS\u00c9",
+      "left": "AKARI",
+      "right": "ELARA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "JENNIE",
-      "right": "LISA",
+      "left": "AKARI",
+      "right": "SEREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "ROS\u00c9",
-      "right": "RAIKO",
+      "left": "ELARA",
+      "right": "AUREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "ROS\u00c9",
-      "right": "BRONT",
+      "left": "ELARA",
+      "right": "TAREK",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "ROS\u00c9",
-      "right": "VESPER",
+      "left": "ELARA",
+      "right": "NYRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "ROS\u00c9",
-      "right": "RM",
+      "left": "ELARA",
+      "right": "SEIRAN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "ROS\u00c9",
-      "right": "JIN",
+      "left": "ELARA",
+      "right": "JORIN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "ROS\u00c9",
-      "right": "SUGA",
+      "left": "ELARA",
+      "right": "NOCT",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "ROS\u00c9",
-      "right": "J-HOPE",
+      "left": "ELARA",
+      "right": "RIVEN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "ROS\u00c9",
-      "right": "JIMIN",
+      "left": "ELARA",
+      "right": "KAEL",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "ROS\u00c9",
-      "right": "V",
+      "left": "ELARA",
+      "right": "ZEPHYR",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "ROS\u00c9",
-      "right": "JUNG KOOK",
+      "left": "ELARA",
+      "right": "DAIGO",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "ROS\u00c9",
-      "right": "JISOO",
+      "left": "ELARA",
+      "right": "MIRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "ROS\u00c9",
-      "right": "JENNIE",
+      "left": "ELARA",
+      "right": "AKARI",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "ROS\u00c9",
-      "right": "ROS\u00c9",
+      "left": "ELARA",
+      "right": "ELARA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "ROS\u00c9",
-      "right": "LISA",
+      "left": "ELARA",
+      "right": "SEREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "LISA",
-      "right": "RAIKO",
+      "left": "SEREN",
+      "right": "AUREN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "LISA",
-      "right": "BRONT",
+      "left": "SEREN",
+      "right": "TAREK",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "LISA",
-      "right": "VESPER",
+      "left": "SEREN",
+      "right": "NYRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "LISA",
-      "right": "RM",
+      "left": "SEREN",
+      "right": "SEIRAN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "LISA",
-      "right": "JIN",
+      "left": "SEREN",
+      "right": "JORIN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "LISA",
-      "right": "SUGA",
+      "left": "SEREN",
+      "right": "NOCT",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "LISA",
-      "right": "J-HOPE",
+      "left": "SEREN",
+      "right": "RIVEN",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "LISA",
-      "right": "JIMIN",
+      "left": "SEREN",
+      "right": "KAEL",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "LISA",
-      "right": "V",
+      "left": "SEREN",
+      "right": "ZEPHYR",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "LISA",
-      "right": "JUNG KOOK",
+      "left": "SEREN",
+      "right": "DAIGO",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "LISA",
-      "right": "JISOO",
+      "left": "SEREN",
+      "right": "MIRA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "LISA",
-      "right": "JENNIE",
+      "left": "SEREN",
+      "right": "AKARI",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "LISA",
-      "right": "ROS\u00c9",
+      "left": "SEREN",
+      "right": "ELARA",
       "train": 6,
       "validation": 2,
       "test": 2
     },
     {
-      "left": "LISA",
-      "right": "LISA",
+      "left": "SEREN",
+      "right": "SEREN",
       "train": 6,
       "validation": 2,
       "test": 2
@@ -1392,164 +1392,164 @@
   "target": "Successful exchange over the following 0.8 seconds, including safe defense / approach. Draw matches also supply exchange labels.",
   "balance": [
     {
-      "fighter": "RAIKO",
+      "fighter": "AUREN",
       "appearances": 280,
-      "wins": 132,
+      "wins": 152,
       "draws": 1,
-      "losses": 147,
-      "score": 0.4732142857142857
-    },
-    {
-      "fighter": "BRONT",
-      "appearances": 280,
-      "wins": 146,
-      "draws": 0,
-      "losses": 134,
-      "score": 0.5214285714285715
-    },
-    {
-      "fighter": "VESPER",
-      "appearances": 280,
-      "wins": 137,
-      "draws": 1,
-      "losses": 142,
-      "score": 0.49107142857142855
-    },
-    {
-      "fighter": "RM",
-      "appearances": 280,
-      "wins": 144,
-      "draws": 1,
-      "losses": 135,
-      "score": 0.5160714285714286
-    },
-    {
-      "fighter": "JIN",
-      "appearances": 280,
-      "wins": 103,
-      "draws": 1,
-      "losses": 176,
-      "score": 0.36964285714285716
-    },
-    {
-      "fighter": "SUGA",
-      "appearances": 280,
-      "wins": 139,
-      "draws": 2,
-      "losses": 139,
-      "score": 0.5
-    },
-    {
-      "fighter": "J-HOPE",
-      "appearances": 280,
-      "wins": 149,
-      "draws": 1,
-      "losses": 130,
-      "score": 0.5339285714285714
-    },
-    {
-      "fighter": "JIMIN",
-      "appearances": 280,
-      "wins": 151,
-      "draws": 3,
-      "losses": 126,
+      "losses": 127,
       "score": 0.5446428571428571
     },
     {
-      "fighter": "V",
+      "fighter": "TAREK",
       "appearances": 280,
-      "wins": 120,
+      "wins": 198,
       "draws": 0,
-      "losses": 160,
-      "score": 0.42857142857142855
+      "losses": 82,
+      "score": 0.7071428571428572
     },
     {
-      "fighter": "JUNG KOOK",
+      "fighter": "NYRA",
       "appearances": 280,
-      "wins": 146,
-      "draws": 1,
-      "losses": 133,
-      "score": 0.5232142857142857
+      "wins": 126,
+      "draws": 8,
+      "losses": 146,
+      "score": 0.4642857142857143
     },
     {
-      "fighter": "JISOO",
+      "fighter": "SEIRAN",
       "appearances": 280,
-      "wins": 114,
+      "wins": 130,
       "draws": 1,
-      "losses": 165,
-      "score": 0.4089285714285714
+      "losses": 149,
+      "score": 0.4660714285714286
     },
     {
-      "fighter": "JENNIE",
+      "fighter": "JORIN",
+      "appearances": 280,
+      "wins": 60,
+      "draws": 0,
+      "losses": 220,
+      "score": 0.21428571428571427
+    },
+    {
+      "fighter": "NOCT",
+      "appearances": 280,
+      "wins": 185,
+      "draws": 0,
+      "losses": 95,
+      "score": 0.6607142857142857
+    },
+    {
+      "fighter": "RIVEN",
+      "appearances": 280,
+      "wins": 117,
+      "draws": 0,
+      "losses": 163,
+      "score": 0.41785714285714287
+    },
+    {
+      "fighter": "KAEL",
       "appearances": 280,
       "wins": 136,
-      "draws": 0,
-      "losses": 144,
-      "score": 0.4857142857142857
+      "draws": 1,
+      "losses": 143,
+      "score": 0.4875
     },
     {
-      "fighter": "ROS\u00c9",
+      "fighter": "ZEPHYR",
       "appearances": 280,
-      "wins": 165,
-      "draws": 0,
-      "losses": 115,
-      "score": 0.5892857142857143
+      "wins": 142,
+      "draws": 2,
+      "losses": 136,
+      "score": 0.5107142857142857
     },
     {
-      "fighter": "LISA",
+      "fighter": "DAIGO",
       "appearances": 280,
-      "wins": 172,
+      "wins": 175,
+      "draws": 1,
+      "losses": 104,
+      "score": 0.6267857142857143
+    },
+    {
+      "fighter": "MIRA",
+      "appearances": 280,
+      "wins": 108,
       "draws": 0,
-      "losses": 108,
-      "score": 0.6142857142857143
+      "losses": 172,
+      "score": 0.38571428571428573
+    },
+    {
+      "fighter": "AKARI",
+      "appearances": 280,
+      "wins": 168,
+      "draws": 0,
+      "losses": 112,
+      "score": 0.6
+    },
+    {
+      "fighter": "ELARA",
+      "appearances": 280,
+      "wins": 115,
+      "draws": 0,
+      "losses": 165,
+      "score": 0.4107142857142857
+    },
+    {
+      "fighter": "SEREN",
+      "appearances": 280,
+      "wins": 141,
+      "draws": 0,
+      "losses": 139,
+      "score": 0.5035714285714286
     }
   ],
   "action_counts": {
     "train": {
-      "0": 1200,
-      "1": 2744,
-      "2": 3109,
-      "3": 341,
-      "4": 880,
-      "5": 1336,
-      "6": 770,
-      "7": 310,
-      "8": 1638,
-      "9": 4310,
-      "10": 800,
-      "11": 995,
-      "12": 852
+      "0": 2259,
+      "1": 2044,
+      "2": 3671,
+      "3": 437,
+      "4": 1088,
+      "5": 1470,
+      "6": 957,
+      "7": 336,
+      "8": 1707,
+      "9": 4375,
+      "10": 823,
+      "11": 1174,
+      "12": 1047
     },
     "validation": {
-      "0": 432,
-      "1": 893,
-      "2": 1047,
-      "3": 137,
-      "4": 321,
-      "5": 502,
-      "6": 250,
-      "7": 117,
-      "8": 479,
-      "9": 1444,
-      "10": 227,
-      "11": 304,
-      "12": 301
+      "0": 750,
+      "1": 744,
+      "2": 1216,
+      "3": 146,
+      "4": 351,
+      "5": 527,
+      "6": 349,
+      "7": 97,
+      "8": 505,
+      "9": 1475,
+      "10": 279,
+      "11": 430,
+      "12": 375
     },
     "test": {
-      "0": 430,
-      "1": 924,
-      "2": 1031,
-      "3": 128,
-      "4": 310,
-      "5": 468,
-      "6": 265,
-      "7": 97,
-      "8": 475,
-      "9": 1462,
-      "10": 253,
-      "11": 349,
-      "12": 322
+      "0": 705,
+      "1": 671,
+      "2": 1251,
+      "3": 151,
+      "4": 389,
+      "5": 534,
+      "6": 305,
+      "7": 129,
+      "8": 549,
+      "9": 1516,
+      "10": 307,
+      "11": 419,
+      "12": 382
     }
   },
-  "seed_note": "Flow2 seed bank starts at 2399983. Combat code was frozen before these new evaluation matches were generated."
+  "seed_note": "Oathbound3 seed bank starts at 3401021. Combat code was frozen before these new evaluation matches were generated."
 }

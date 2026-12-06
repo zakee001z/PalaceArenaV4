@@ -7,7 +7,7 @@ ROOT=Path(__file__).parent
 sys.path.insert(0,str(ROOT/'vendor'))
 PORT=8768
 STATE={'running':False,'message':'Ready','error':None}
-VERSION='floor-combo-flow2-20261205'
+VERSION='oathbound3-20261205'
 LOCK=threading.Lock()
 
 def status():

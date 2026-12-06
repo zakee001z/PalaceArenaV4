@@ -1,86 +1,73 @@
-## Project authorship
+# Oathbound: Tempest Arena
 
-This is a two-person student project by [Zechariah Gardner](https://github.com/zakee001z) and [@faiza1997](https://github.com/faiza1997). The team supplied the game concept, gameplay mechanics, weapon/art direction and animation ideas. ChatGPT generated the implementation; artwork was generated with AI tools as described in assets/ASSETS.md. This portfolio does not claim independently hand-coded implementation or manually drawn artwork.
+## Project authorship and scope
 
-The AI is supervised action scoring with decision trees and a random forest, combined with programmed combat and movement rules. Evaluation is simulator-based and does not establish human-level play.
+Two-person student project by [Zechariah Gardner](https://github.com/zakee001z) and [@faiza1997](https://github.com/faiza1997). The team supplied the game concept, gameplay mechanics, weapon/art direction and animation ideas. ChatGPT generated the implementation; artwork was generated with AI tools as described in [assets/ASSETS.md](assets/ASSETS.md). This portfolio does not claim independently hand-coded implementation or manually drawn artwork.
 
-No blanket open-source license is granted by this publication; third-party dependencies retain their own licenses.
+The AI uses introductory supervised action scoring with decision trees and a random forest, combined with programmed combat and movement rules. Evaluation is simulator-based and does not establish human-level play. This is the updated game previously published as Palace Arena; the repository URL is retained for existing CV links.
 
-# Monster Martial Arts Arena — Palace Edition
+No blanket open-source license is granted by this publication; third-party dependencies retain their own licenses. Personal gameplay logs, personal models and bundled dependencies are excluded from this public repository.
 
-Double-click **PLAY.bat** to play. The game starts fullscreen. Press **F11** for a window and **Esc** to return to fighter selection.
+## Quick start
 
-Double-click **AI_LAB.bat**, or use **AI LAB** in the game, to open the separate local browser workspace. Leave its server running while using the Lab. Opening it from a fight pauses the fight and switches the game into a window.
+Clone the repository or fully extract its ZIP. Install Python, then run **SETUP.bat** once to install the pinned requirements locally into `vendor/`. Double-click **PLAY.bat** to play or **AI_LAB.bat** to open the local ML workspace. This release was developed with Windows and Python 3.14.2; dependencies are not bundled in the repository.
 
-If a dependency is missing, run **SETUP.bat** once, then PLAY.bat. This build was checked with Windows, Python 3.14.2, pygame-ce 2.5.8, scikit-learn 1.9.0, NumPy 2.4.3 and joblib 1.5.3. SETUP installs the pinned packages into this folder's vendor directory. Python must already be installed.
+## Choose a fight
 
-## Play
+The upper left and right show the two selected fighters. Click SELECT PLAYER 1 or SELECT RIVAL, then a roster card. The large centre image previews the selected map; click a thumbnail below it to change arenas. Select an opponent mode and click FIGHT. WATCH AI runs an exhibition with no personal records. AI LAB opens a separate local training workspace.
 
-Choose player and rival from the single roster, choose one of five arenas, then choose an opponent. **Simulated AI** is pretrained and its Easy / Medium / Hard modes are available immediately. **Your AI** uses a fresh personal dataset for this combat version.
+The fictional roster is Auren, Tarek, Nyra, Seiran, Jorin, Noct, Riven, Kael, Zephyr, Daigo, Mira, Akari, Elara and Seren. The game and asset filenames use these names.
+
+## Controls
 
 | Control | Action |
 |---|---|
-| A / D | Move left / right |
-| S | Crouch |
-| W or Space | Jump |
-| J / K | Light / heavy attack, including weapon attacks |
+| A / D | Move; hold away from the opponent to guard |
+| S / down + away | Crouch / low guard |
+| W / Space | Jump |
+| J / K | Light / heavy attack |
 | S + J / S + K | Low strike / sweep |
-| Hold away from rival | Guard high |
-| Down + away | Guard low |
-| H | Fighter-specific command list; pauses the match |
-| P | Pause / resume |
-| M | Master mute / unmute |
-| F9 / F10 | Toggle music / sound effects separately |
+| H | Fighter-specific commands; pauses the round |
+| P | Pause |
+| F2 | Range and attack-phase overlay |
 | F11 | Fullscreen / window |
-| Esc | Back / leave match |
+| M / F9 / F10 | Master / music / effects toggle |
+| Esc | Return to selection or intro |
 
-Forward and back follow your facing. Complete combo inputs within 1.15 seconds. Down + Forward + J is now a common skill shortcut for every fighter and also accepts held directions. Specials still require the displayed energy cost. Specials require energy; the command list shows costs. Holding a key does not repeatedly add combo inputs. Each of the eight attacks has its own eight-frame row for each fighter: 112 attack sequences, 896 combat frames. Low attacks use crouched artwork at one fixed scale.
+## Timing, reach and variety
 
-Weapons remain visible in the new walking, jumping, guard and hurt artwork. Round endings play an eight-frame victory or defeat sequence before rematch controls unlock. Original menu/battle music, weapon/element effects and generic character exertions are included; no performer recordings are used.
+Moves have startup, active and recovery time. Damage is possible only during active contact windows. Startup can be interrupted; recovery cannot be cancelled into guard. Missed and blocked heavy attacks leave time for a retaliation. COUNTER HIT marks an interrupted startup; PUNISH marks a hit during recovery. A blocked attack causes shorter stun than a clean hit. This is an accessible 2D combat system inspired by fighting-game timing, not a reproduction of Tekken's 3D mechanics.
 
-The five stages are Storm Palace, Original Shrine, Rooftop Dojo, Moonlit Bamboo and Eclipse Forge. The separate old Royal Shrine stage is removed.
+Normal inputs buffer for 0.14 seconds; special inputs buffer for 0.24 seconds. Early button mashing expires rather than scheduling a free attack after a long recovery. On a clean hit, a short green LINK WINDOW allows specified faster follow-ups. Blocked and missed attacks do not receive these cancels. There are at most three cancels per chain and four airborne follow-up contacts. Combo damage scales down.
 
-**Watch AI Exhibition** runs the selected policy on both fighters and saves no personal training records.
+Attack silhouettes are measured from complete atlas poses. Visible extension and collision range share the same active pose and range budget, including the greatsword. Only overly long forward extensions are compressed; the torso keeps its scale. Different active frames can reach different distances. F2 shows the current range/phase for inspection; it is a debugging aid, not another attack.
 
-## AI Lab
+The roster retains eight attacks per fighter and has fighter-specific signature strike combinations. Specials include fire and electric projectiles, poison with damage over time, an iron shockwave, an overhead spinning kick, blade rushes, sword waves, a greatsword overhead cleave, thrown daggers, a fan wave and whip control. Projectile speeds and melee ranges vary; power, speed and recovery trade off. See MOVE_GUIDE.md for exact commands and measured maximum reach.
 
-The Lab runs at http://127.0.0.1:8768 on this computer. Open it through AI_LAB.bat; opening ai_lab.html as a file will not start the server. It has a training desk, denser learning curves, numeric metric tables, model results, character balance figures, a matchup coverage grid, a zero-training comparison, a held-out decision inspector and a separate external human-context check. Scroll to zoom the curves, drag to pan, or use the zoom and reset buttons. CSV downloads include the full dataset and every curve value.
+Full silhouettes are extracted across approximate sheet grid lines. Cropped defeat artwork is replaced by a full-body fall from intact hurt poses. Backward guarding uses the backward walking cycle.
 
-Training is an explicit action in the Lab. Playing records experience but does not refit a model in the background. To use new models, return to fighter selection. A match already in progress keeps its original model.
+## ML and data
 
-The included synthetic dataset and personal battles use different directories and model files. The prior game and its battle records remain in MonsterMartialArtsRealtime; they are not mixed into this version because the combat rules, features and labels changed.
+Double-click AI_LAB.bat, or use AI LAB in the menu. The Lab runs at http://127.0.0.1:8768. Close an older Lab using its Close Lab button before reopening this release. It manages datasets, learning curves, confusion matrices, model comparisons and training. Playing collects records; training is an explicit separate action.
 
-Your AI's initial training gate is 30 completed matches with train, validation and test groups populated, plus both target classes in each split. Thirty is a starting gate, not a claim of enough data for every character. Finish rounds to retain them; abandoned rounds are logged but excluded from training.
+The models remain introductory supervised classifiers: a depth-2 Small Tree, a depth-6 Decision Tree and a 40-tree Random Forest. Each predicts a successful short exchange after a state/action pair; it does not predict the whole match winner. Read ML_PREDICTION_GUIDE.md for success labels and TP/TN/FP/FN.
 
-## Code and data
+The simulated dataset was regenerated for the new Oathbound combat rules. Simulated models and personal models stay separate. Earlier personal battle lines are preserved as historical records and excluded from fitting with the new rules. Your AI unlocks with 30 completed current-rule matches, populated splits and both target classes; that is a starting gate, not proof of sufficient human data.
 
-- **ml_models.py**: input encoding, three classifiers, prediction and model loading.
-- **labels.py**: measures successful short exchanges after an action.
-- **training.py**: whole-match splits, learning curves, evaluation and difficulty trials.
-- **simulate.py**: reproducible complete matches; no rendering.
-- **records.py**: your append-only battle records and CSV export.
-- **engine.py / combat_config.py**: combat physics, roles and balance numbers.
-- **fighter_art.py**: distinct attack animation rows; no crouching scale trick.
-- **game.py**: fullscreen presentation and controls.
-- **ai_lab.py / ai_lab.html**: separate training workspace.
-- **sim_data/**: labelled simulated CSV, compact data, match logs and pairing counts.
-- **sim_models/**: pretrained models, report JSON and numeric learning curves.
-- **player_data/** and **player_models/**: created as you play and train.
+## Source code
 
-Choose **Untrained** to play the zero-data comparison policy immediately. The Lab reports the current combat version's measured comparison; the earlier release's scores are kept separate.
+- game.py: intro, selection, combat UI and inputs.
+- engine.py / combat_config.py / combo_rules.py: startup, collision, blocking, recovery, cancels and move budgets.
+- fighter_art.py / sprite_loader.py: complete poses, full-body falls, signature animation and visible reach.
+- build_contact_geometry.py / assets/contact_geometry.json: rebuildable measurements of combat artwork. Rebuild after changing an atlas; regenerate simulation and retrain afterward.
+- roster.py / inputs.py: original character identities and commands.
+- ml_models.py / training.py / labels.py: feature encoding, small classifiers, evaluation and outcome labels.
+- simulate.py / records.py: synthetic matches and append-only personal logs.
+- ai_lab.py / ai_lab.html / ai_lab.js: separate training workspace.
+- sim_data/ / sim_models/: included dataset, models, metrics and learning curves.
 
-Read **ML_PRESENTATION_GUIDE.md** for what to explain in your ML presentation. Read **ML_GUIDE.md** for the ML explanation and **BALANCE_REPORT.md** for measured results. Run `python -m unittest -v test_project test_presentation test_combo_flow` for the combat/data checks. To explicitly regenerate the synthetic dataset after changing combat rules, run `python simulate.py`, then `python ml_models.py`. Retrain after changing combat data.
+Run `python -m unittest test_project test_presentation test_combo_flow test_oathbound` for 41 regression checks. To regenerate simulations intentionally, run `python simulate.py`, then `python ml_models.py`. Those commands replace the simulated dataset/models. Personal history is stored separately in player_data/.
 
-## Hit-confirm combos and grounded endings (flow2)
+## Preview
 
-Ending poses are anchored to the actual scaled sprite pixels; breathing never pushes a fighter below the floor. All victory and defeat frames are checked for all fourteen fighters in both directions.
-
-On an unblocked hit, use J into K, then a signature or special during the green LINK WINDOW. Confirmed follow-ups start from their wind-up pose and skip the previous move's recovery. A miss or block cannot use that faster cancel. Commands can still queue for normal recovery.
-
-The input trail shows the keys pressed. COMMAND RECOGNIZED means the input matched; the named move and HIT-CONFIRM CANCEL banner show execution. The hit counter and damage total increase only on connected, unblocked hits while the opponent cannot recover. Three-hit signatures now make three real contacts within a shared damage budget.
-
-Launchers allow limited airborne follow-ups. A chain has at most three cancels, and an airborne target permits at most four follow-up contacts. Damage scales down during a chain. Brief hit-stop and horizontal impact shake make contact readable without changing the combat-time training clock.
-
-For Raiko, try J, then K on hit, then Forward > Down > Forward > J for the launcher, then Back > Forward > K for the rush. H lists each fighter's commands. Specials require energy. combo_preview.gif demonstrates real buffered inputs in the engine.
-
-The rules changed, so the simulated models were regenerated and evaluated for flow2. Earlier personal battle lines remain in player_data/battles.jsonl, tagged with their original schema; only current-rule lines count toward current training. The Lab displays the historical count separately. ML_PREDICTION_GUIDE.md answers what success/failure and TP/TN/FP/FN mean.
+![Oathbound fighter and arena selection](selection_preview.png)

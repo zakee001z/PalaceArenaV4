@@ -4,19 +4,11 @@ import math
 import pygame
 from roster import ROSTER
 from combat_config import MOVE_IDS
-from engine import move_stats,attack_timing
-from sprite_loader import isolate_fighter
-
-def phase_frame(t,start,active,recovery):
-    if t<start:return min(3,int(t/max(.001,start)*4))
-    if t<start+active:return 4+min(1,int((t-start)/active*2))
-    return 6+min(1,int(max(0,t-start-active)/recovery*2))
+from engine import move_stats,attack_timing,attack_pose
+from sprite_loader import read_atlas
 
 def load_atlas(path,rows):
-    sheet=pygame.image.load(path).convert_alpha();cw,ch=sheet.get_width()//8,sheet.get_height()//rows;cells=[]
-    for i in range(rows*8):
-        row,col=divmod(i,8);tile=pygame.Surface((cw+64,ch),pygame.SRCALPHA)
-        tile.blit(sheet,(32-col*cw,-row*ch));cells.append(isolate_fighter(tile))
+    cells=read_atlas(str(path),rows)
     bounds=cells[0].get_bounding_rect(min_alpha=90);scale=280/max(1,bounds.height)
     # Every pose in an atlas uses ONE scale. Crouches and defeats are articulated.
     frames=[pygame.transform.scale(c,(round(c.get_width()*scale),round(c.get_height()*scale))) for c in cells]
@@ -26,7 +18,7 @@ def load_atlas(path,rows):
     return frames,bounds.centerx*scale,[c.get_bounding_rect(min_alpha=1).bottom for c in frames]
 
 class FighterArt:
-    def __init__(self,root):self.root=Path(root);self.cache={}
+    def __init__(self,root):self.root=Path(root);self.cache={};self.strike_cache={}
     def load(self,index):
         if index in self.cache:return
         entry=ROSTER[index];key=entry['asset'][7:]
@@ -34,26 +26,34 @@ class FighterArt:
     def trim(self,keep):
         for key in list(self.cache):
             if key not in keep:del self.cache[key]
+        self.strike_cache={k:v for k,v in self.strike_cache.items() if k[0] in keep}
+    def strike_tile(self,f,frame,tile,pivot):
+        """The visible forward limb/weapon and engine reach share one budget.
+
+        Keep the torso at its normal scale. Fit only the extended part beyond
+        the shoulder to reach minus the opponent's 35-pixel body radius.
+        This also keeps illustrated greatswords from implying invisible range.
+        """
+        reach=move_stats(f,f.attack.move)[3];key=(f.species,frame,reach)
+        if key in self.strike_cache:return self.strike_cache[key]
+        bounds=tile.get_bounding_rect(min_alpha=1);seam=round(pivot+60)
+        if bounds.right<=pivot+reach-35 or bounds.right<=seam:return tile
+        width=max(12,round(reach-35-60));new=pygame.Surface((max(tile.get_width(),seam+width+2),tile.get_height()),pygame.SRCALPHA)
+        new.blit(tile,(0,0),(0,0,seam,tile.get_height()))
+        tip=tile.subsurface((seam,0,bounds.right-seam,tile.get_height()))
+        new.blit(pygame.transform.smoothscale(tip,(width,tile.get_height())),(seam,0));self.strike_cache[key]=new;return new
     def pose(self,f,enemy,now,outcome=None,result_time=0):
         if outcome=='win':
             frame=min(7,int(result_time*6)) if result_time<1.34 else 7
             return 'motion',32+frame
-        if outcome=='lose' or f.hp<=0:return 'motion',40+min(7,int(result_time*6))
+        # The supplied last atlas row has feet cut off by the PNG boundary.
+        # Use complete hurt poses for the fall; never draw those amputated cells.
+        if outcome=='lose' or f.hp<=0:return 'motion',24+min(1,int(result_time*6))
         if outcome=='draw':return 'motion',16+int(now*3)%2
-        if f.guarding:return 'motion',16+(4 if f.crouching else 0)+int(now*8)%2
+        if f.guarding and abs(f.vx)<1:return 'motion',16+(4 if f.crouching else 0)+int(now*8)%2
         if f.stun>0:return 'motion',24+min(7,int(max(0,now-f.last_hit)/.16*8))
         if f.attack:
-            timing=attack_timing(f,f.attack);frame=phase_frame(f.attack.elapsed,*timing)
-            if f.attack.cancelled_from is not None and f.attack.elapsed<timing[0]:
-                # A linked move continues from its wind-up, without returning to idle.
-                frame=2+min(1,int(f.attack.elapsed/max(.001,timing[0])*2))
-            if f.attack.move==6:
-                start,active,recovery=timing;t=f.attack.elapsed
-                if start<=t<start+active:
-                    # Three articulated swings, synchronized to three real contacts.
-                    progress=(t-start)/active
-                    frame=4 if progress<.25 else 3 if progress<.34 else 5 if progress<.59 else 4 if progress<.68 else 6
-            return 'combat',MOVE_IDS.index(f.attack.move)*8+frame
+            return 'combat',attack_pose(f,f.attack)
         if f.crouching:return 'combat',2*8+4
         if f.y>0:
             return 'motion',8+(1 if f.vy>500 else 2 if f.vy>250 else 3 if f.vy>0 else 4 if f.y>100 else 5 if f.y>35 else 6)
@@ -64,6 +64,12 @@ class FighterArt:
         return 'motion',0
     def draw(self,screen,f,enemy,now,floor=740,outcome=None,result_time=0):
         bank,frame=self.pose(f,enemy,now,outcome,result_time);frames,pivot,baselines=self.cache[f.species][bank];tile=frames[frame]
+        baseline=baselines[frame]
+        if outcome=='lose':
+            angle=min(90,max(0,(result_time-.5)/.65*90))
+            tile=pygame.transform.rotate(tile,angle)
+            bounds=tile.get_bounding_rect(min_alpha=1);pivot=bounds.centerx;baseline=bounds.bottom
+        if bank=='combat' and f.attack and move_stats(f,f.attack.move)[6]!='projectile' and frame%8 in [4,5,6]:tile=self.strike_tile(f,frame,tile,pivot)
         lift=0
         if outcome=='win' and result_time>1.34:lift=-1-math.sin(result_time*3)
         elif not outcome and not f.attack and not f.stun and not f.crouching and abs(f.vx)<1:lift=-1-math.sin(now*3)
@@ -73,9 +79,8 @@ class FighterArt:
         reach_shift=0
         if f.attack and not outcome:
             start,active,recovery=attack_timing(f,f.attack);p=min(1,f.attack.elapsed/(start+active+recovery))
-            reach_shift=math.sin(p*math.pi)*(10 if f.attack.move in [1,6,7,8] else 5)*f.attack.facing
-            if f.attack.cancelled_from is not None:reach_shift+=(1-p)*7*f.attack.facing
-        left=round(f.x-pivot+reach_shift);top=round(floor-altitude-baselines[frame]+lift)
+            reach_shift=0
+        left=round(f.x-pivot+reach_shift);top=round(floor-altitude-baseline+lift)
         # Integer-scale alpha bounds are the last authority for all grounded poses.
         bottom=top+tile.get_bounding_rect(min_alpha=1).bottom
         if altitude<=0 and bottom>floor:top-=bottom-floor

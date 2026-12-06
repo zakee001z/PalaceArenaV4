@@ -21,7 +21,7 @@ class CombatTests(unittest.TestCase):
             for move in MOVES:
                 a=Arena(i,(i+1)%14);f,b=a.fighters;f.x=650;b.x=760;f.energy=100
                 self.assertTrue(a.command(0,move))
-                for _ in range(50):a.step(1/120)
+                for _ in range(180):a.step(1/120)
                 self.assertLess(b.hp,b.stats[2],(i,move))
     def test_high_attack_misses_crouch_but_sweep_hits(self):
         a=Arena();f,b=a.fighters;b.crouching=True

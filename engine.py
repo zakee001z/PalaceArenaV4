@@ -1,8 +1,11 @@
 """Real-time fighting simulation. No drawing, keyboard or model dependencies."""
 from dataclasses import dataclass,field
 import math
+import json
+from pathlib import Path
+from functools import lru_cache
 from roster import ROSTER
-from combat_config import profile
+from combat_config import profile,SIGNATURE_POSES,MOVE_IDS
 from combo_rules import COMBAT_VERSION,MAX_CANCELS,MAX_JUGGLE_HITS,can_link,contact_windows
 
 FIGHTERS=[(entry['name'],entry['style'],entry['hp'],entry['power'],entry['armor'],entry['asset']) for entry in ROSTER]
@@ -24,20 +27,48 @@ BASE_PROFILES={
        7:(.11,.15,.29,170,1.15,25,'upper'),8:(.10,.10,.25,215,.95,20,'high')},
 }
 PROFILES={index:profile(index) for index in range(len(ROSTER))}
+_geometry_path=Path(__file__).parent/'assets'/'contact_geometry.json'
+CONTACT_GEOMETRY=json.loads(_geometry_path.read_text()) if _geometry_path.exists() else {}
 
-def move_stats(fighter,move):return PROFILES[fighter.species].get(move,MOVES[move])
+def move_stats(fighter,move):return _species_move_stats(fighter.species,move)
+
+@lru_cache(maxsize=112)
+def _species_move_stats(species,move):
+    stats=PROFILES[species].get(move,MOVES[move]);geometry=CONTACT_GEOMETRY.get(str(species))
+    if geometry and stats[6]!='projectile':
+        rows=SIGNATURE_POSES[species] if move==6 else (1,) if (species,move) in [(9,3),(10,7)] else (move,)
+        extent=max(geometry[MOVE_IDS.index(row)*8+frame]+35 for row in rows for frame in [4,5])
+        return (*stats[:3],min(stats[3],extent),*stats[4:])
+    return stats
 def move_name(fighter,move):return ROSTER[fighter.species]['moves'].get(move,ACTIONS[move])
 
 def attack_timing(fighter,attack):
     start,active,recovery=move_stats(fighter,attack.move)[:3]
     return start*attack.startup_scale,active,recovery
 
+def attack_pose(fighter,attack):
+    start,active,recovery=attack_timing(fighter,attack);t=attack.elapsed;row=attack.move
+    frame=min(3,int(t/max(.001,start)*4)) if t<start else 4+min(1,int((t-start)/active*2)) if t<start+active else 6+min(1,int(max(0,t-start-active)/recovery*2))
+    if fighter.species==9 and row==3:row=1
+    if fighter.species==10 and row==7:row=1
+    if attack.cancelled_from is not None and t<start:frame=2+min(1,int(t/max(.001,start)*2))
+    if attack.move==6 and start<=t<start+active:
+        progress=(t-start)/active;part=0 if progress<.34 else 1 if progress<.68 else 2
+        row=SIGNATURE_POSES[fighter.species][part];frame=5 if part==1 else 4
+    return MOVE_IDS.index(row)*8+frame
+
+def contact_reach(fighter,attack):
+    reach=move_stats(fighter,attack.move)[3]
+    geometry=CONTACT_GEOMETRY.get(str(fighter.species))
+    # Sprite endpoint plus the opponent's body radius, capped by move budget.
+    return min(reach,max(0,geometry[attack_pose(fighter,attack)]+35)) if geometry else reach
+
 def cancel_open(fighter):
     attack=fighter.attack
     if not attack or not attack.connected or fighter.chain_depth>=MAX_CANCELS:return False
     start,active,recovery=attack_timing(fighter,attack)
     if attack.move==6 and len(attack.contacts)<3:return False
-    return start<=attack.elapsed<=start+active+recovery*.85
+    return start<=attack.elapsed<=start+active+min(.10,recovery*.3)
 
 @dataclass
 class Attack:
@@ -97,6 +128,7 @@ class Projectile:
     facing:int
     power:float=1.24
     ttl:float=1.5
+    speed:float=650
 
 def advantage(a,b):
     if a==b:return 1.
@@ -169,11 +201,13 @@ class Arena:
         if b.juggle_active and b.y>0 and b.juggle_hits>=MAX_JUGGLE_HITS:return None
         continuation=b.combo_owner==side and self.time<a.combo_until and (b.stun>0 or b.juggle_active and b.y>0)
         chain_hits=a.combo_count if continuation else 0
-        counter=not blocked and b.attack is not None and not continuation
-        damage=max(1,round(damage*(.16 if blocked else 1)*max(.38,.88**chain_hits)))
+        enemy_phase=attack_timing(b,b.attack) if b.attack else None
+        punish=bool(not blocked and b.attack and b.attack.elapsed>=sum(enemy_phase[:2]))
+        counter=bool(not blocked and b.attack and b.attack.elapsed<enemy_phase[0] and not continuation)
+        damage=max(1,round(damage*(1.08 if punish else 1)*(.16 if blocked else 1)*max(.38,.88**chain_hits)))
         b.hp=max(0,b.hp-damage)
         b.guard_stun=blocked
-        b.stun=.08 if blocked else .14 if move==6 and not final_contact else .23 if move in [1,5,6,7,8] else .18
+        b.stun=(.12 if move in [1,3,5,6,7,8] else .09) if blocked else .18 if move==6 and not final_contact else .32 if move in [1,3,5,6,7,8] else .23
         if counter:b.stun+=.03
         knockback=4 if move==6 and not final_contact else 18 if move in [1,5,6,8] else 8
         b.last_hit=self.time;b.x=max(85,min(1515,b.x+(1 if b.x>a.x else -1)*(4 if blocked else knockback)))
@@ -190,7 +224,7 @@ class Arena:
         if not blocked and ROSTER[a.species]['style']=='Poison' and move in [3,6]:
             b.poison_until=self.time+3;b.poison_owner=side;b.poison_tick=self.time+.5
         a.energy=min(100,a.energy+(2 if blocked else 7))
-        event={'side':side,'damage':damage,'blocked':blocked,'x':b.x,'height':b.y,'time':self.time,'combo':0 if blocked else a.combo_count,'combo_damage':a.combo_damage,'level':level,'move':move,'contact':contact,'counter':counter,'launch':not blocked and move==7,'finisher':move==6 and final_contact}
+        event={'side':side,'damage':damage,'blocked':blocked,'x':b.x,'height':b.y,'time':self.time,'combo':0 if blocked else a.combo_count,'combo_damage':a.combo_damage,'level':level,'move':move,'contact':contact,'counter':counter,'punish':punish,'launch':not blocked and move==7,'finisher':move==6 and final_contact}
         self.events.append(event)
         return event
 
@@ -225,9 +259,10 @@ class Arena:
             attack=a.attack;attack.elapsed+=dt;move=attack.move
             _,_,_,reach,power,cost,level=move_stats(a,move)
             startup,active,recovery=attack_timing(a,attack)
-            if move==8 and attack.elapsed<startup:a.x=max(85,min(1515,a.x+attack.facing*380*dt))
+            if (move==8 or move==3 and ROSTER[a.species]['style'] in ['Assassin','Daggers']) and attack.elapsed<startup:a.x=max(85,min(1515,a.x+attack.facing*(300 if move==8 else 180)*dt))
             if level=='projectile' and attack.elapsed>=startup and not attack.emitted:
-                self.projectiles.append(Projectile(side,a.x+attack.facing*75,a.y+100,attack.facing,power));attack.emitted=True
+                speed={'Poison':420,'Electric':850,'Throwing':780,'Wind':560}.get(ROSTER[a.species]['style'],650)
+                self.projectiles.append(Projectile(side,a.x+attack.facing*75,a.y+135,attack.facing,power,ttl=2.,speed=speed));attack.emitted=True
             b=self.fighters[1-side]
             if level!='projectile':
                 windows=contact_windows(move,startup,active)
@@ -237,12 +272,12 @@ class Arena:
                     if level=='low' and b.y>25:vertical=False
                     hit_level='overhead' if a.y>20 and move in [0,1] else level
                     in_front=(b.x-a.x)*attack.facing>0
-                    if abs(a.x-b.x)<=reach and vertical and in_front:
+                    if abs(a.x-b.x)<=contact_reach(a,attack) and vertical and in_front:
                         pending.append((side,max(3,a.stats[3]*power-b.stats[4]*.2)*weight,hit_level,a.x,attack,move,index,index==len(windows)-1))
             if attack.elapsed>=startup+active+recovery:a.attack=None
         for p in list(self.projectiles):
-            p.x+=p.facing*650*dt;p.ttl-=dt;b=self.fighters[1-p.owner];a=self.fighters[p.owner]
-            if abs(p.x-b.x)<55 and abs(p.y-(b.y+(55 if b.crouching else 100)))<55:
+            p.x+=p.facing*p.speed*dt;p.ttl-=dt;b=self.fighters[1-p.owner];a=self.fighters[p.owner]
+            if abs(p.x-b.x)<55 and abs(p.y-(b.y+(70 if b.crouching else 135)))<65:
                 pending.append((p.owner,max(4,a.stats[3]*p.power*advantage(a.stats[1],b.stats[1])-b.stats[4]*.2),'mid',p.x,None,3,0,True))
                 self.projectiles.remove(p)
             elif p.ttl<=0 or not 0<p.x<1600:self.projectiles.remove(p)

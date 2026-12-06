@@ -45,16 +45,16 @@ class PresentationTests(unittest.TestCase):
     def test_movement_and_jump_use_weapon_motion_atlas(self):
         g=self.game;g.start(True);a,b=g.fighters;a.vx=250;a.attack=None;a.y=0;a.stun=0;a.guarding=False
         self.assertEqual(g.art.pose(a,b,10)[0],'motion');a.y=100;a.vy=200;self.assertEqual(g.art.pose(a,b,10)[0],'motion')
-    def test_heavy_fighter_signature_survives_recovery_buffer(self):
-        g=self.game;g.chosen=1;g.rival=0;g.mode='Untrained';g.start(False);keys=defaultdict(bool)
+    def test_early_mashing_does_not_queue_a_free_special(self):
+        g=self.game;g.chosen=1;g.rival=0;g.mode='Untrained';g.start(False);g.ai_due=999;keys=defaultdict(bool)
         g.keyboard(pygame.K_k,keys,0)
         for _ in range(6):g.update(1/60)
         g.keyboard(pygame.K_k,keys,.1)
         for _ in range(6):g.update(1/60)
         g.keyboard(pygame.K_j,keys,.2)
         self.assertEqual(g.pending[0],6)
-        for _ in range(39):g.update(1/60)
-        self.assertIsNotNone(g.fighters[0].attack);self.assertEqual(g.fighters[0].attack.move,6)
+        for _ in range(100):g.update(1/60)
+        self.assertIsNone(g.pending);self.assertIsNone(g.fighters[0].attack)
     def test_every_ending_frame_stays_above_the_visible_floor(self):
         from engine import Arena
         g=self.game;floor=740

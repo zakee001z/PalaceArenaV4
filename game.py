@@ -2,7 +2,7 @@
 import math,random,subprocess,sys,textwrap,time
 from pathlib import Path
 import pygame
-from engine import Arena,MOVES,legal,move_stats,move_name,attack_timing,cancel_open
+from engine import Arena,MOVES,legal,move_stats,move_name,attack_timing,cancel_open,contact_reach
 from roster import ROSTER
 from inputs import CommandBuffer,COMBOS
 from fighter_art import FighterArt
@@ -30,11 +30,11 @@ class Game:
         settings=(Path(data_root)/'audio_settings.json') if data_root else ROOT/'audio_settings.json'
         self.audio=AudioDirector(ROOT/'assets/audio',settings);self.audio.set_scene('menu')
         self.window=pygame.display.set_mode((W,H) if headless else pygame.display.get_desktop_sizes()[0],0 if headless else pygame.FULLSCREEN)
-        pygame.display.set_caption('Monster Martial Arts Arena | Palace Edition')
+        pygame.display.set_caption('Oathbound: Tempest Arena')
         self.fonts={n:pygame.font.SysFont('bahnschrift',n,bold=n>=24) for n in [14,16,18,20,24,28,34,44,58,76]}
         self.stages={name:pygame.transform.smoothscale(pygame.image.load(ROOT/'assets'/file).convert(),(W,H)) for name,file in [('Storm Palace','royal_palace.png'),('Original Shrine','woodland_shrine_concept.png'),('Rooftop Dojo','stage.png'),('Moonlit Bamboo','bamboo.png'),('Eclipse Forge','volcano.png')]}
         self.stage_name='Storm Palace';self.page='home';self.chosen=0;self.rival=1;self.target='player';self.mode='Explorer';self.source='simulation';self.bundle=None
-        self.buttons=[];self.info=None;self.rng=random.Random();self.portraits={};self.art=FighterArt(ROOT/'assets');self.running=True
+        self.debug_boxes=False;self.buttons=[];self.info=None;self.rng=random.Random();self.portraits={};self.art=FighterArt(ROOT/'assets');self.running=True
         self.data_root=Path(data_root) if data_root else ROOT/'player_data';self.recording=None;self.paused=False;self.help_open=False;self.result='';self.pending=None;self.notice='';self.load_models()
         if self.bundle:self.mode='Medium'
     def load_models(self):
@@ -70,52 +70,61 @@ class Game:
         self.fullscreen=not self.fullscreen
         self.window=pygame.display.set_mode(pygame.display.get_desktop_sizes()[0] if self.fullscreen else (1280,720),pygame.FULLSCREEN if self.fullscreen else pygame.RESIZABLE)
     def home(self):
-        self.background(105);self.text('MONSTER',65,52,76,GOLD);self.text('MARTIAL ARTS ARENA',70,137,44)
-        self.text('LEARNING BATTLE STRATEGIES',72,198,18,TEAL)
-        self.button('AI LAB',(1300,55,230,52),self.open_lab)
-        self.audio_buttons(945,58)
-        self.portrait(self.chosen,440,540,305);self.portrait(self.rival,1145,540,305,True)
-        self.text('VS',735,322,76,GOLD);self.text(ROSTER[self.chosen]['name'],325,548,28);self.text(ROSTER[self.rival]['name'],1040,548,28)
-        self.text('CHOOSE YOUR BATTLEGROUND',70,590,20,GOLD)
-        for i,(name,img) in enumerate(self.stages.items()):
-            x=65+i*296;y=628;self.panel((x,y,282,149),PANEL,GOLD if name==self.stage_name else None)
-            self.screen.blit(pygame.transform.smoothscale(img,(270,106)),(x+6,y+6));self.text(name,x+13,y+116,18)
-            self.buttons.append((pygame.Rect(x,y,282,149),lambda n=name:setattr(self,'stage_name',n)))
-        self.button('CHOOSE FIGHTERS  >',(65,811,600,58),lambda:self.show_selection(),True)
-        self.button('QUIT',(1320,811,208,58),lambda:setattr(self,'running',False));self.text('F11 fullscreen / window    ·    Esc back',710,830,16,MUTED)
+        self.background(105)
+        title=self.fonts[76].render('OATHBOUND',True,GOLD);self.screen.blit(title,title.get_rect(center=(800,300)))
+        subtitle=self.fonts[34].render('TEMPEST ARENA',True,WHITE);self.screen.blit(subtitle,subtitle.get_rect(center=(800,376)))
+        pygame.draw.line(self.screen,GOLD,(625,425),(975,425),2)
+        self.text('READ THE FIGHT.  CLAIM YOUR MOMENT.',585,455,18,MUTED)
+        self.button('PLAY',(620,610,360,70),self.show_selection,True)
     def show_selection(self):self.page='select';self.info=None;self.audio.set_scene('menu');self.load_models()
     def audio_buttons(self,x,y):
         music=self.audio.music_enabled and not self.audio.master_muted;effects=self.audio.effects_enabled and not self.audio.master_muted
         self.button('MUSIC '+('ON' if music else 'OFF'),(x,y,144,43),lambda:self.audio.toggle('music'),active=music,small=True)
         self.button('SFX '+('ON' if effects else 'OFF'),(x+154,y,144,43),lambda:self.audio.toggle('effects'),active=effects,small=True)
     def select(self):
-        self.background(185);self.text('CHOOSE YOUR FIGHTER',55,35,44,GOLD)
-        self.button('STAGES',(1255,38,125,46),lambda:setattr(self,'page','home'));self.button('AI LAB',(1392,38,155,46),self.open_lab)
-        self.audio_buttons(930,39)
-        self.button('PLAYER 1',(55,112,180,46),lambda:setattr(self,'target','player'),self.target=='player');self.button('RIVAL',(247,112,180,46),lambda:setattr(self,'target','rival'),self.target=='rival')
-        selected=self.chosen if self.target=='player' else self.rival;entry=ROSTER[selected]
-        self.portrait(selected,245,565,350,self.target=='rival');self.text(entry['name'],55,585,44);self.text(entry['style'].upper()+' / '+entry['weapon'].upper(),58,643,20,TEAL)
-        self.text(f"HP {entry['hp']}   POWER {entry['power']}   ARMOR {entry['armor']}",58,679,18,MUTED)
+        self.background(210);self.text('OATHBOUND',40,22,34,GOLD);self.text('FIGHTER & ARENA SELECT',590,31,24,WHITE)
+        self.button('INTRO',(1170,22,130,42),lambda:setattr(self,'page','home'),small=True)
+        self.button('AI LAB',(1312,22,245,42),self.open_lab,small=True)
+        # Large opposing portraits frame the actual selected arena preview.
+        for index,x,flip,label,color in [(self.chosen,205,False,'PLAYER 1',GOLD),(self.rival,1395,True,'RIVAL',RED)]:
+            entry=ROSTER[index];left=40 if not flip else 1290
+            self.text(label,left,90,18,color);self.text(entry['name'],left,117,34,WHITE)
+            self.portrait(index,x,455,295,flip)
+            self.text(entry['style'].upper()+' / '+entry['weapon'].upper(),left,461,16,TEAL)
+            self.text('HP '+str(entry['hp'])+' / SPEED '+str(entry['speed']),left,487,14,MUTED)
+        self.panel((455,98,690,292),PANEL,GOLD)
+        self.screen.blit(pygame.transform.smoothscale(self.stages[self.stage_name],(674,244)),(463,106))
+        title=self.fonts[24].render(self.stage_name.upper(),True,GOLD);self.screen.blit(title,title.get_rect(center=(800,369)))
+        for i,(name,img) in enumerate(self.stages.items()):
+            x=455+i*140;rect=pygame.Rect(x,404,130,82)
+            self.panel(rect,PANEL,GOLD if name==self.stage_name else None)
+            self.screen.blit(pygame.transform.smoothscale(img,(122,49)),(x+4,408));self.text(name,x+5,463,14,WHITE)
+            self.buttons.append((rect,lambda n=name:setattr(self,'stage_name',n)))
+        self.button('SELECT PLAYER 1',(40,526,240,46),lambda:setattr(self,'target','player'),self.target=='player',small=True)
+        self.button('SELECT RIVAL',(1320,526,240,46),lambda:setattr(self,'target','rival'),self.target=='rival',small=True)
+        self.text('Select a side, then choose a fighter',40,589,14,MUTED)
         for i,r in enumerate(ROSTER):
-            x=480+(i%7)*153;y=119+(i//7)*244;rect=pygame.Rect(x,y,141,228)
+            x=310+(i%7)*140;y=510+(i//7)*108;rect=pygame.Rect(x,y,130,100)
             self.panel(rect,(28,36,52),GOLD if i==self.chosen else RED if i==self.rival else None)
-            self.portrait(i,x+70,y+173,160);self.text(r['name'],x+9,y+181,16);self.text(r['style'],x+9,y+205,14,TEAL)
-            if i==self.chosen:self.text('P1',x+8,y+8,16,GOLD)
-            if i==self.rival:self.text('RIVAL',x+81,y+8,14,RED)
+            self.portrait(i,x+65,y+75,71)
+            self.text(r['name'],x+7,y+77,14)
+            if i==self.chosen:self.text('P1',x+5,y+4,14,GOLD)
+            if i==self.rival:self.text('P2',x+100,y+4,14,RED)
             self.buttons.append((rect,lambda i=i:setattr(self,'chosen' if self.target=='player' else 'rival',i)))
-        self.text('MODEL SOURCE',480,632,14,MUTED)
-        for j,(source,label) in enumerate([('simulation','Simulated AI'),('player','Your AI')]):self.button(label,(480+j*188,659,178,43),lambda s=source:self.set_source(s),self.source==source)
-        if self.mode=='Untrained':self.text('0 training matches / no fitted classifier',880,670,16,TEAL)
-        elif self.bundle:self.text(f"{self.bundle['battles']} completed matches / {self.bundle['source']} data",880,670,16,TEAL)
-        else:self.text('No models here yet. Train this source in AI Lab.',880,670,16,MUTED)
-        self.text('OPPONENT MODE',55,729,14,MUTED)
+        self.text('MODEL SOURCE',40,740,14,MUTED)
+        for j,(source,label) in enumerate([('simulation','Simulated AI'),('player','Your AI')]):
+            self.button(label,(190+j*180,731,170,37),lambda s=source:self.set_source(s),self.source==source,small=True)
+        self.audio_buttons(1235,727)
+        self.text('Zero training / neutral action scores' if self.mode=='Untrained' else str(self.bundle['battles'])+' completed matches / '+self.bundle['source'] if self.bundle else 'Train this source in AI Lab to unlock models.',580,741,16,TEAL)
+        self.text('OPPONENT',40,788,14,MUTED)
         for j,mode in enumerate(MODE_INFO):
-            x=55+j*155;enabled=mode in ['Explorer','Rules','Random','Untrained'] or self.bundle is not None
-            self.button(mode,(x,757,112,48),lambda m=mode:setattr(self,'mode',m),mode==self.mode,enabled,small=True)
-            self.button('i',(x+118,757,30,48),lambda m=mode:setattr(self,'info',m),small=True)
-        self.button('FIGHT  >',(1190,742,355,63),self.start,True, self.mode in ['Explorer','Rules','Random','Untrained'] or self.bundle is not None)
-        self.button('WATCH AI EXHIBITION',(1190,819,355,43),lambda:self.start(True),enabled=self.mode in ['Explorer','Rules','Random','Untrained'] or self.bundle is not None,small=True)
-        self.text('A / D move   S crouch   W / Space jump   J light   K heavy   Hold away to block   H commands',55,846,18,MUTED)
+            x=155+j*144;enabled=mode in ['Explorer','Rules','Random','Untrained'] or self.bundle is not None
+            self.button(mode,(x,781,104,45),lambda m=mode:setattr(self,'mode',m),mode==self.mode,enabled,small=True)
+            self.button('i',(x+108,781,28,45),lambda m=mode:setattr(self,'info',m),small=True)
+        enabled=self.mode in ['Explorer','Rules','Random','Untrained'] or self.bundle is not None
+        self.button('FIGHT',(1200,781,350,51),self.start,True,enabled)
+        self.button('WATCH AI',(1310,843,240,34),lambda:self.start(True),enabled=enabled,small=True)
+        self.text('A/D move / S crouch / Space jump / J light / K heavy / hold away to block / H commands',40,852,16,MUTED)
     def set_source(self,source):
         self.source=source;self.load_models()
         if not self.bundle and self.mode in ['Easy','Medium','Hard']:self.mode='Explorer'
@@ -149,6 +158,7 @@ class Game:
         self.notices[side]={'title':title,'detail':detail,'color':color,'until':self.fx_time+duration}
     def keyboard(self,key,pressed=None,now=None):
         if self.result or self.paused or self.help_open:return
+        if getattr(self,'pending',None) and self.fighters[0].stun>0:self.pending=None
         a=self.fighters[0];now=time.monotonic() if now is None else now;keys=pygame.key.get_pressed() if pressed is None else pressed
         if key in [pygame.K_s,pygame.K_d,pygame.K_a,pygame.K_j,pygame.K_k,pygame.K_w,pygame.K_SPACE]:
             self.input_trail.append((pygame.key.name(key).upper(),self.fx_time));self.input_trail=self.input_trail[-8:]
@@ -163,7 +173,7 @@ class Game:
             if keys[back] and not keys[forward]:held.add('B')
             move=self.buffer.action('J' if key==pygame.K_j else 'K',now,keys[pygame.K_s],held)
             remaining=max(0,sum(attack_timing(a,a.attack))-a.attack.elapsed) if a.attack else 0
-            buffer_time=min(.95,max(.45 if move in [3,6,7,8] else .22,remaining+.08))
+            buffer_time=.24 if move in [3,6,7,8] else .14
             self.pending=(move,self.arena.time+buffer_time)
             self.input_name=move_name(a,move).upper()
             if self.buffer.last_match:
@@ -212,7 +222,8 @@ class Game:
                 if not event['blocked']:
                     self.shake_until=self.fx_time+.12;self.shake_power=5 if event.get('finisher') else 3
                     if side==1:self.pending=None;self.buffer.events=[]
-                    if event.get('launch'):self.notice_for(side,'LAUNCHER HIT','Link a rising strike or rush.',TEAL)
+                    if event.get('punish'):self.notice_for(side,'PUNISH',move_name(self.fighters[side],event['move']),TEAL)
+                    elif event.get('launch'):self.notice_for(side,'LAUNCHER HIT','Link a rising strike or rush.',TEAL)
                     elif event.get('counter'):self.notice_for(side,'COUNTER HIT',move_name(self.fighters[side],event['move']),RED)
         self.effect_events.extend(new_events);self.last_event=len(arena.events);self.effect_events=[e for e in self.effect_events if arena.time-e['time']<.5]
         if arena.finished:
@@ -230,6 +241,15 @@ class Game:
         for i,f in enumerate(self.fighters):
             outcome=None if not self.result else 'draw' if arena.winner is None else 'win' if arena.winner==i else 'lose'
             self.art.draw(self.screen,f,self.fighters[1-i],arena.time+self.result_time,740,outcome,self.result_time)
+        if self.debug_boxes and not self.result:
+            for f in self.fighters:
+                pygame.draw.rect(self.screen,TEAL,(round(f.x-35),round(740-f.y-(130 if f.crouching else 260)),70,130 if f.crouching else 260),2)
+                if f.attack:
+                    start,active,recovery=attack_timing(f,f.attack);phase='STARTUP' if f.attack.elapsed<start else 'ACTIVE' if f.attack.elapsed<start+active else 'RECOVERY'
+                    self.text(phase,round(f.x-50),round(740-f.y-310),14,GOLD)
+                    if phase=='ACTIVE' and move_stats(f,f.attack.move)[6]!='projectile':
+                        reach=contact_reach(f,f.attack);x=f.x if f.attack.facing>0 else f.x-reach
+                        pygame.draw.rect(self.screen,RED,(round(x),round(740-f.y-190),round(reach),160),2)
         for p in ([] if self.result else arena.projectiles):
             f=self.fighters[p.owner];style=ROSTER[f.species]['style'];pos=(round(p.x),round(740-p.y))
             color={'Fire':(255,129,49),'Poison':(128,222,86),'Electric':(110,217,255),'Wind':(118,232,198),'Throwing':(222,225,235)}.get(style,(185,169,255))
@@ -303,6 +323,7 @@ class Game:
         if self.page=='fight':
             if self.recording and not self.recording.saved:self.recording.finish('abandoned')
             self.show_selection()
+        elif self.page=='home':self.running=False
         else:self.page='home';self.info=None
     def run(self,frames=None):
         count=0
@@ -313,6 +334,8 @@ class Game:
                 if event.type==pygame.WINDOWFOCUSLOST and self.page=='fight':self.paused=True;self.pending=None
                 if event.type==pygame.KEYDOWN:
                     if event.key==pygame.K_F11:self.toggle_fullscreen()
+                    elif event.key==pygame.K_F2:self.debug_boxes=not self.debug_boxes
+                    elif event.key==pygame.K_RETURN and self.page=='home':self.show_selection()
                     elif event.key==pygame.K_m:self.audio.toggle('master')
                     elif event.key==pygame.K_F9:self.audio.toggle('music')
                     elif event.key==pygame.K_F10:self.audio.toggle('effects')

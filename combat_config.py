@@ -17,19 +17,21 @@ MOVE_TITLES=[
  ['Flowing Cut','Diagonal Slash','Low Jian Thrust','Silk Sweep','Lavender Spiral','Blue Crescent','Spiral Rise','Gliding Thrust'],
  ['Closed Fan Jab','Open Fan Cut','Low Fan Thrust','Fan Sweep','Emerald Combination','Wind Crescent','Rising Fan','Wind Glide'],
  ['Dragon Cut','Greatsword Chop','Low Sword Thrust','Heavy Sweep','Dragon Combination','Red Shockwave','Greatsword Rise','Dragon Charge'],
- ['Phoenix Palm','High Sidekick','Low Palm','Petal Sweep','Phoenix Combination','Dagger Throw','Rising Knee','Scarlet Palm Rush'],
+ ['Phoenix Palm','High Sidekick','Low Palm','Petal Sweep','Phoenix Combination','Dagger Throw','Rising Heel','Scarlet Palm Rush'],
  ['Ruby Slash','Crossed Daggers','Low Twin Stab','Dagger Sweep','Ruby Flurry','Spinning Daggers','Crossing Rise','Twin Lunge'],
  ['Rose Thrust','Diagonal Cut','Low Thrust','Rose Sweep','Rose Combination','Rose Wave','Rising Crescent','Fencing Lunge'],
  ['Whip Snap','Long Lash','Low Whip Flick','Whip Sweep','Golden Combination','Whip Vortex','Rising Whip','Golden Rush'],
 ]
 
 DAMAGE_TUNING=[.92,.93,.89,1.09,.79,.94,.98,1.23,.98,1.08,.98,.97,1.17,1.28]
+SIGNATURE_POSES=[(0,1,7),(0,6,8),(4,6,8),(0,1,7),(1,7,6),(0,8,4),(0,7,8),
+                 (0,6,1),(0,7,6),(0,1,7),(0,1,8),(0,6,4),(0,8,1),(0,1,6)]
 
 def profile(index):
-    base={0:(.12,.10,.20,160,.56,0,'high'),1:(.22,.12,.30,200,.90,0,'high'),
-          4:(.13,.09,.24,145,.48,0,'mid'),5:(.22,.12,.36,190,.65,0,'low'),
-          6:(.22,.30,.32,205,1.20,25,'mid'),3:(.30,.10,.40,900,1.25,40,'projectile'),
-          7:(.14,.15,.38,165,1.05,30,'upper'),8:(.18,.13,.36,210,1.0,25,'mid')}
+    base={0:(.16,.07,.31,160,.56,0,'high'),1:(.30,.10,.48,200,.90,0,'mid'),
+          4:(.17,.07,.34,145,.48,0,'mid'),5:(.30,.10,.52,190,.65,0,'low'),
+          6:(.28,.36,.54,205,1.20,25,'mid'),3:(.34,.10,.65,900,1.25,40,'projectile'),
+          7:(.28,.12,.60,180,1.05,30,'upper'),8:(.26,.12,.50,210,1.0,25,'mid')}
     role=ROLES[index]
     reach,damage,timing=1.,1.,1.
     if role=='Sword':reach,damage,timing=1.15,.84,1.07
@@ -48,7 +50,14 @@ def profile(index):
         if key==3:result[key]=(start,active,recovery,distance,power,cost,level)
         else:result[key]=(start*timing,active,recovery*timing,distance*reach,power*damage,cost,level)
     if role in ['Iron','Taekwondo','Assassin','Daggers','Whip']:
-        result[3]=(.30*timing,.16,.42*timing,220*reach,1.2*damage,35,'mid')
-    if role=='Throwing':result[3]=(.20,.08,.28,1000,.65,25,'projectile')
-    if role=='Poison':result[3]=(.25,.10,.32,900,.85,35,'projectile')
+        result[3]=(.34*timing,.12,.62*timing,min(290,220*reach),1.2*damage,35,'overhead' if role=='Taekwondo' else 'mid')
+    if role=='Throwing':result[3]=(.24,.08,.44,1000,.65,25,'projectile')
+    if role=='Poison':result[3]=(.38,.14,.62,800,.85,35,'projectile')
+    # Greatsword: an overhead cleave rather than another sword projectile.
+    if index==9:result[3]=(.46,.12,.76,275,1.35*damage,40,'overhead')
+    if index in [3,7,9,12]:
+        s=list(result[1]);s[6]='overhead';result[1]=tuple(s)
+    # Visible melee reach remains within a modest common budget.
+    for move,s in list(result.items()):
+        if s[6]!='projectile':result[move]=(*s[:3],min(295,max(140,s[3])),*s[4:])
     return result

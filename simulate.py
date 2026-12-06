@@ -54,7 +54,7 @@ def generate(root=ROOT,progress=print):
             random.Random(43000+left*101+right).shuffle(assignments)
             for repetition in range(10):
                 part=assignments[repetition]
-                seed=2399983+left*10000+right*100+repetition;mid=f'sim-{left:02}-{right:02}-{repetition}'
+                seed=3401021+left*10000+right*100+repetition;mid=f'sim-{left:02}-{right:02}-{repetition}'
                 arena,rows=match(left,right,seed,policies[repetition%5],True)
                 matches.append({'id':mid,'left':left,'right':right,'seed':seed,'partition':part,'winner':arena.winner,'seconds':round(arena.time,2),'policies':policies[repetition%5],'source':'simulation'})
                 counts[part]+=1
@@ -80,7 +80,7 @@ def generate(root=ROOT,progress=print):
         outcomes=[(.5 if m['winner'] is None else int(m['winner']==side)) for m in matches for side,key in enumerate(['left','right']) if m[key]==i]
         status['balance'].append({'fighter':r['name'],'appearances':len(outcomes),'wins':outcomes.count(1),'draws':outcomes.count(.5),'losses':outcomes.count(0),'score':sum(outcomes)/len(outcomes)})
     status['action_counts']={p:{str(m):sum(a==m and part==p for a,part in zip(actions,parts)) for m in range(13)} for p in counts}
-    status['seed_note']='Flow2 seed bank starts at 2399983. Combat code was frozen before these new evaluation matches were generated.'
+    status['seed_note']='Oathbound3 seed bank starts at 3401021. Combat code was frozen before these new evaluation matches were generated.'
     (folder/'status.json').write_text(json.dumps(status,indent=2),encoding='utf-8');return status
 
 if __name__=='__main__':generate()
